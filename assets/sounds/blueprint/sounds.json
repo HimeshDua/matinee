@@ -1,0 +1,114 @@
+{
+ "pencil-line1": {
+  "sec": 0.43,
+  "at": 0.29,
+  "from": "https://freesound.org/s/46624/",
+  "title": "drawing fast lines with pencil on paper.wav",
+  "by": "123jorre456",
+  "license": "CC0"
+ },
+ "pencil-line2": {
+  "sec": 0.96,
+  "at": 0.03,
+  "from": "https://freesound.org/s/46624/",
+  "title": "drawing fast lines with pencil on paper.wav",
+  "by": "123jorre456",
+  "license": "CC0"
+ },
+ "pencil-line3": {
+  "sec": 0.39,
+  "at": 0.06,
+  "from": "https://freesound.org/s/46624/",
+  "title": "drawing fast lines with pencil on paper.wav",
+  "by": "123jorre456",
+  "license": "CC0"
+ },
+ "file-stroke1": {
+  "sec": 0.21,
+  "at": 0.055,
+  "from": "https://freesound.org/s/420107/",
+  "title": "07_metal_file.wav",
+  "by": "14F_Panska_Dittrichova_Diana",
+  "license": "CC0"
+ },
+ "file-stroke2": {
+  "sec": 0.36,
+  "at": 0,
+  "from": "https://freesound.org/s/420107/",
+  "title": "07_metal_file.wav",
+  "by": "14F_Panska_Dittrichova_Diana",
+  "license": "CC0"
+ },
+ "file-stroke3": {
+  "sec": 0.36,
+  "at": 0.05,
+  "from": "https://freesound.org/s/420107/",
+  "title": "07_metal_file.wav",
+  "by": "14F_Panska_Dittrichova_Diana",
+  "license": "CC0"
+ },
+ "gear-click1": {
+  "sec": 0.38,
+  "at": 0,
+  "from": "https://freesound.org/s/108849/",
+  "title": "Ratchet1.wav",
+  "by": "orestes910",
+  "license": "CC0"
+ },
+ "gear-click2": {
+  "sec": 0.38,
+  "at": 0.085,
+  "from": "https://freesound.org/s/108849/",
+  "title": "Ratchet1.wav",
+  "by": "orestes910",
+  "license": "CC0"
+ },
+ "gear-click3": {
+  "sec": 0.5,
+  "at": 0.165,
+  "from": "https://freesound.org/s/108849/",
+  "title": "Ratchet1.wav",
+  "by": "orestes910",
+  "license": "CC0"
+ },
+ "stamp-thunk": {
+  "sec": 0.23,
+  "at": 0.015,
+  "from": "https://freesound.org/s/104002/",
+  "title": "Wood_Knocks_Muffled_1.aif",
+  "by": "RutgerMuller",
+  "license": "CC0"
+ },
+ "brass-tap": {
+  "sec": 0.21,
+  "at": 0,
+  "from": "https://freesound.org/s/119844/",
+  "title": "Metal_Clink.aif",
+  "by": "kbnevel",
+  "license": "CC0"
+ },
+ "sheet-unroll": {
+  "sec": 1.63,
+  "at": 0.605,
+  "from": "https://freesound.org/s/405320/",
+  "title": "Paper Crumble.wav",
+  "by": "tberger2168",
+  "license": "CC0"
+ },
+ "sheet-fold": {
+  "sec": 1.1,
+  "at": 0.14,
+  "from": "https://freesound.org/s/173935/",
+  "title": "News Paper, open, fold, crinkle.mp3",
+  "by": "JohnsonBrandEditing",
+  "license": "CC0"
+ },
+ "eraser-rub": {
+  "sec": 1.56,
+  "at": 0.21,
+  "from": "https://freesound.org/s/180943/",
+  "title": "eraser.aiff",
+  "by": "jc144940",
+  "license": "CC0"
+ }
+}

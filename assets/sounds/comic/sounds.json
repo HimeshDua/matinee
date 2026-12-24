@@ -1,0 +1,114 @@
+{
+ "knock1": {
+  "sec": 0.17,
+  "at": 0,
+  "from": "https://freesound.org/s/395282/",
+  "title": "wood knocking",
+  "by": "Sejebel",
+  "license": "CC0"
+ },
+ "knock2": {
+  "sec": 0.17,
+  "at": 0,
+  "from": "https://freesound.org/s/395282/",
+  "title": "wood knocking",
+  "by": "Sejebel",
+  "license": "CC0"
+ },
+ "knock3": {
+  "sec": 0.16,
+  "at": 0,
+  "from": "https://freesound.org/s/395282/",
+  "title": "wood knocking",
+  "by": "Sejebel",
+  "license": "CC0"
+ },
+ "switch1": {
+  "sec": 0.2,
+  "at": 0,
+  "from": "https://freesound.org/s/249931/",
+  "title": "pressing a light toggle switch",
+  "by": "hintringer",
+  "license": "CC0"
+ },
+ "switch2": {
+  "sec": 0.12,
+  "at": 0,
+  "from": "https://freesound.org/s/249931/",
+  "title": "pressing a light toggle switch",
+  "by": "hintringer",
+  "license": "CC0"
+ },
+ "switch3": {
+  "sec": 0.07,
+  "at": 0,
+  "from": "https://freesound.org/s/414763/",
+  "title": "Click",
+  "by": "michorvath",
+  "license": "CC0"
+ },
+ "brush1": {
+  "sec": 0.6,
+  "at": 0.11,
+  "from": "https://freesound.org/s/321137/",
+  "title": "Sharpie marker drawing circle 01.wav",
+  "by": "elliottmoo",
+  "license": "CC0"
+ },
+ "brush2": {
+  "sec": 0.37,
+  "at": 0.07,
+  "from": "https://freesound.org/s/321133/",
+  "title": "Felt tip pen drawing arrow 04.wav",
+  "by": "elliottmoo",
+  "license": "CC0"
+ },
+ "brush3": {
+  "sec": 0.49,
+  "at": 0.185,
+  "from": "https://freesound.org/s/321134/",
+  "title": "Felt tip pen drawing arrow 03.wav",
+  "by": "elliottmoo",
+  "license": "CC0"
+ },
+ "slam1": {
+  "sec": 0.64,
+  "at": 0.01,
+  "from": "https://freesound.org/s/137083/",
+  "title": "Door Slam 01",
+  "by": "chaosportal",
+  "license": "CC0"
+ },
+ "punch1": {
+  "sec": 0.2,
+  "at": 0.005,
+  "from": "https://freesound.org/s/348243/",
+  "title": "PUNCH-BOXING-02.wav",
+  "by": "newagesoup",
+  "license": "CC0"
+ },
+ "splat1": {
+  "sec": 0.29,
+  "at": 0,
+  "from": "https://freesound.org/s/360942/",
+  "title": "splat.ogg",
+  "by": "gprosser",
+  "license": "CC0"
+ },
+ "slash1": {
+  "sec": 0.29,
+  "at": 0.025,
+  "from": "https://freesound.org/s/60007/",
+  "title": "Swipe Whoosh",
+  "by": "qubodup",
+  "license": "CC0"
+ },
+ "page1": {
+  "sec": 1.1,
+  "at": 0.52,
+  "from": "https://freesound.org/s/332112/",
+  "title": "newspaper_open_point.wav",
+  "by": "rambler52",
+  "license": "CC0"
+ }
+}

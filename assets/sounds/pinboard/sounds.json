@@ -1,0 +1,114 @@
+{
+ "pin1": {
+  "sec": 0.37,
+  "at": 0,
+  "from": "https://freesound.org/s/137081/",
+  "title": "Wood Pat 02",
+  "by": "chaosportal",
+  "license": "CC0"
+ },
+ "pin2": {
+  "sec": 0.41,
+  "at": 0.005,
+  "from": "https://freesound.org/s/137082/",
+  "title": "Wood Pat 01",
+  "by": "chaosportal",
+  "license": "CC0"
+ },
+ "pin3": {
+  "sec": 0.39,
+  "at": 0,
+  "from": "https://freesound.org/s/137084/",
+  "title": "Wood Pat 07",
+  "by": "chaosportal",
+  "license": "CC0"
+ },
+ "paper1": {
+  "sec": 0.56,
+  "at": 0.07,
+  "from": "https://freesound.org/s/332112/",
+  "title": "newspaper_open_point.wav",
+  "by": "rambler52",
+  "license": "CC0"
+ },
+ "paper2": {
+  "sec": 0.74,
+  "at": 0.04,
+  "from": "https://freesound.org/s/332112/",
+  "title": "newspaper_open_point.wav",
+  "by": "rambler52",
+  "license": "CC0"
+ },
+ "paper3": {
+  "sec": 0.49,
+  "at": 0.075,
+  "from": "https://freesound.org/s/332112/",
+  "title": "newspaper_open_point.wav",
+  "by": "rambler52",
+  "license": "CC0"
+ },
+ "type1": {
+  "sec": 0.09,
+  "at": 0,
+  "from": "https://freesound.org/s/26479/",
+  "title": "typewriter.wav",
+  "by": "osivo",
+  "license": "CC0"
+ },
+ "type2": {
+  "sec": 0.12,
+  "at": 0.04,
+  "from": "https://freesound.org/s/26479/",
+  "title": "typewriter.wav",
+  "by": "osivo",
+  "license": "CC0"
+ },
+ "type3": {
+  "sec": 0.15,
+  "at": 0.06,
+  "from": "https://freesound.org/s/26479/",
+  "title": "typewriter.wav",
+  "by": "osivo",
+  "license": "CC0"
+ },
+ "stamp1": {
+  "sec": 0.21,
+  "at": 0.005,
+  "from": "https://freesound.org/s/427393/",
+  "title": "Tap on Wooden Table",
+  "by": "zembacraftworks",
+  "license": "CC0"
+ },
+ "string1": {
+  "sec": 0.62,
+  "at": 0.015,
+  "from": "https://freesound.org/s/383543/",
+  "title": "Standup_Bass_Stop_Finger_G2.wav",
+  "by": "pjcohen",
+  "license": "CC0"
+ },
+ "switch1": {
+  "sec": 0.2,
+  "at": 0,
+  "from": "https://freesound.org/s/249931/",
+  "title": "pressing a light toggle switch",
+  "by": "hintringer",
+  "license": "CC0"
+ },
+ "marker1": {
+  "sec": 0.6,
+  "at": 0.11,
+  "from": "https://freesound.org/s/321137/",
+  "title": "Sharpie marker drawing circle 01.wav",
+  "by": "elliottmoo",
+  "license": "CC0"
+ },
+ "blinds1": {
+  "sec": 0.92,
+  "at": 0.025,
+  "from": "https://freesound.org/s/125394/",
+  "title": "Slider door.wav",
+  "by": "thegoose09",
+  "license": "CC0"
+ }
+}

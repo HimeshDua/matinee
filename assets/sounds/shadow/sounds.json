@@ -1,0 +1,114 @@
+{
+ "card-slide": {
+  "sec": 0.62,
+  "at": 0.13,
+  "from": "https://freesound.org/s/104006/",
+  "title": "Wood_Scrape_Soft_Close.aif",
+  "by": "RutgerMuller",
+  "license": "CC0"
+ },
+ "cloth-sweep": {
+  "sec": 0.28,
+  "at": 0.075,
+  "from": "https://freesound.org/s/244979/",
+  "title": "Wing Flap (Flag Flapping) 1a",
+  "by": "ani_music",
+  "license": "CC0"
+ },
+ "crank": {
+  "sec": 0.22,
+  "at": 0.05,
+  "from": "https://freesound.org/s/386202/",
+  "title": "Ratchet - Vlc - Tighten 4",
+  "by": "ldezem",
+  "license": "CC0"
+ },
+ "gate-creak": {
+  "sec": 2.1,
+  "at": 0.76,
+  "from": "https://freesound.org/s/273466/",
+  "title": "Big door creak.wav",
+  "by": "jemburyturner",
+  "license": "CC0"
+ },
+ "key1": {
+  "sec": 0.29,
+  "at": 0.015,
+  "from": "https://freesound.org/s/50912/",
+  "title": "Car Keys Tinkling.wav",
+  "by": "RutgerMuller",
+  "license": "CC0"
+ },
+ "key2": {
+  "sec": 0.44,
+  "at": 0.01,
+  "from": "https://freesound.org/s/50912/",
+  "title": "Car Keys Tinkling.wav",
+  "by": "RutgerMuller",
+  "license": "CC0"
+ },
+ "key3": {
+  "sec": 0.48,
+  "at": 0.215,
+  "from": "https://freesound.org/s/50912/",
+  "title": "Car Keys Tinkling.wav",
+  "by": "RutgerMuller",
+  "license": "CC0"
+ },
+ "knock1": {
+  "sec": 0.14,
+  "at": 0,
+  "from": "https://freesound.org/s/151088/",
+  "title": "wood door knock.wav",
+  "by": "ripper351",
+  "license": "CC0"
+ },
+ "knock2": {
+  "sec": 0.14,
+  "at": 0,
+  "from": "https://freesound.org/s/151088/",
+  "title": "wood door knock.wav",
+  "by": "ripper351",
+  "license": "CC0"
+ },
+ "knock3": {
+  "sec": 0.15,
+  "at": 0,
+  "from": "https://freesound.org/s/151088/",
+  "title": "wood door knock.wav",
+  "by": "ripper351",
+  "license": "CC0"
+ },
+ "match": {
+  "sec": 1.08,
+  "at": 0.025,
+  "from": "https://freesound.org/s/248236/",
+  "title": "Match - Strike and Light 02.wav",
+  "by": "JarredGibb",
+  "license": "CC0"
+ },
+ "step1": {
+  "sec": 0.35,
+  "at": 0.02,
+  "from": "https://freesound.org/s/168258/",
+  "title": "Footsteps on Wood",
+  "by": "gmarchisio",
+  "license": "CC0"
+ },
+ "step2": {
+  "sec": 0.36,
+  "at": 0.04,
+  "from": "https://freesound.org/s/168258/",
+  "title": "Footsteps on Wood",
+  "by": "gmarchisio",
+  "license": "CC0"
+ },
+ "step3": {
+  "sec": 0.37,
+  "at": 0.035,
+  "from": "https://freesound.org/s/168258/",
+  "title": "Footsteps on Wood",
+  "by": "gmarchisio",
+  "license": "CC0"
+ }
+}

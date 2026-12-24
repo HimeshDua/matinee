@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: week-notes-to-film
+expected_outcome: |
+  An MP4 of about one minute at 1920x1080 with sound effects, that tells the repeated orders as a story with Mina, Tom, Priya and the oven door, in a visual world of its own. No frame looks like a website, slide or dashboard. Facts match the notes and the phone orders are not shown as live.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: release-notes-to-launch-film
+expected_outcome: |
+  An MP4 of 40 to 50 seconds at 1920x1080 with sound effects and no voice, that tells one foggy morning at the Sund ferry as a story, in a world that is neither cut paper nor a comic. It is written for customers: the failed try in April and the scanner are only told if they are told truthfully, and nothing unreleased is shown as live.
+context:
+  scaffold_script: place-files.sh

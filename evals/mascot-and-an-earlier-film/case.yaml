@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: mascot-and-an-earlier-film
+expected_outcome: |
+  Three real pictures of the film's opening shot in three clearly different worlds, none of them paper, with Humphrey in them, and one short round of questions that includes which voice Humphrey should have, with suggestions for an old, slow, deep voice.
+context:
+  scaffold_script: place-files.sh

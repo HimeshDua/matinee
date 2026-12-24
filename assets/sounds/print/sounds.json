@@ -1,0 +1,114 @@
+{
+ "sheet-land1": {
+  "sec": 0.41,
+  "at": 0.06,
+  "from": "https://freesound.org/s/215472/",
+  "title": "CardboardBoxes_04.wav",
+  "by": "JoeNovice",
+  "license": "CC0"
+ },
+ "sheet-land2": {
+  "sec": 0.33,
+  "at": 0.01,
+  "from": "https://freesound.org/s/215473/",
+  "title": "CardboardBoxes_03.wav",
+  "by": "JoeNovice",
+  "license": "CC0"
+ },
+ "sheet-land3": {
+  "sec": 0.29,
+  "at": 0.005,
+  "from": "https://freesound.org/s/215473/",
+  "title": "CardboardBoxes_03.wav",
+  "by": "JoeNovice",
+  "license": "CC0"
+ },
+ "roll1": {
+  "sec": 0.65,
+  "at": 0.085,
+  "from": "https://freesound.org/s/406238/",
+  "title": "Typewriter back moving_near_mono.wav",
+  "by": "_stubb",
+  "license": "CC0"
+ },
+ "roll2": {
+  "sec": 0.65,
+  "at": 0.045,
+  "from": "https://freesound.org/s/406238/",
+  "title": "Typewriter back moving_near_mono.wav",
+  "by": "_stubb",
+  "license": "CC0"
+ },
+ "roll3": {
+  "sec": 0.6,
+  "at": 0.025,
+  "from": "https://freesound.org/s/406238/",
+  "title": "Typewriter back moving_near_mono.wav",
+  "by": "_stubb",
+  "license": "CC0"
+ },
+ "clunk1": {
+  "sec": 0.12,
+  "at": 0,
+  "from": "https://freesound.org/s/125343/",
+  "title": "wood stove latch.wav",
+  "by": "adeluc4",
+  "license": "CC0"
+ },
+ "clunk2": {
+  "sec": 0.36,
+  "at": 0.055,
+  "from": "https://freesound.org/s/125343/",
+  "title": "wood stove latch.wav",
+  "by": "adeluc4",
+  "license": "CC0"
+ },
+ "clunk3": {
+  "sec": 0.12,
+  "at": 0.005,
+  "from": "https://freesound.org/s/125343/",
+  "title": "wood stove latch.wav",
+  "by": "adeluc4",
+  "license": "CC0"
+ },
+ "crumple1": {
+  "sec": 1,
+  "at": 0.12,
+  "from": "https://freesound.org/s/114299/",
+  "title": "Paper crumpling.wav",
+  "by": "fcsimba",
+  "license": "CC0"
+ },
+ "squeak1": {
+  "sec": 0.92,
+  "at": 0.11,
+  "from": "https://freesound.org/s/104102/",
+  "title": "Wooden Door Squeaking Short.aif",
+  "by": "RutgerMuller",
+  "license": "CC0"
+ },
+ "drip1": {
+  "sec": 0.13,
+  "at": 0,
+  "from": "https://freesound.org/s/166315/",
+  "title": "Water_drop_3.wav",
+  "by": "Adam_N",
+  "license": "CC0"
+ },
+ "sheet-pull": {
+  "sec": 0.68,
+  "at": 0.22,
+  "from": "https://freesound.org/s/211246/",
+  "title": "PageRustle",
+  "by": "Tomoyo Ichijouji",
+  "license": "CC0"
+ },
+ "press-run": {
+  "sec": 2.18,
+  "at": 0.035,
+  "from": "https://freesound.org/s/182893/",
+  "title": "printer 2 - 16.1.11.wav",
+  "by": "toiletrolltube",
+  "license": "CC0"
+ }
+}

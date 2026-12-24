@@ -1,0 +1,5 @@
+Shellby, software for vet clinics. Sprint 14.
+- waiting room screen showed the wrong animal's name twice (reported by Dr. Okafor's clinic, ok to mention). cause: two dogs named Bruno, list was matched by name only. fixed by Lena, live since Tuesday.
+- reminders for vaccinations can now go out by text (built by Sam and Lena, live, 14 clinics turned it on)
+- Sam rewrote the calendar import, 3 days of work, thrown away on Thursday because the old one was fine after one small change. everyone laughed
+- new: photo of the animal on the record. in test at one clinic

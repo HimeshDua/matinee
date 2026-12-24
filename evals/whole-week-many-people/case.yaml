@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: whole-week-many-people
+expected_outcome: |
+  An MP4 of 80 to 100 seconds at 1920x1080 with sound effects, told by Pip the gecko, who is a drawn character that moves. The main story is the 7pm class with 14 places. All five people are named at what they did. The birthday parties are shown as built and switched off. Next week's plan is not in the film.
+context:
+  scaffold_script: place-files.sh

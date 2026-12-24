@@ -1,0 +1,394 @@
+{
+ "brush": {
+  "sec": 0.31,
+  "at": 0.02,
+  "from": "https://freesound.org/s/82383/",
+  "title": "paper scrape 1.wav",
+  "by": "gynation",
+  "license": "CC0"
+ },
+ "brush2": {
+  "sec": 0.3,
+  "at": 0.025,
+  "from": "https://freesound.org/s/82383/",
+  "title": "paper scrape 1.wav",
+  "by": "gynation",
+  "license": "CC0"
+ },
+ "crease": {
+  "sec": 0.88,
+  "at": 0.13,
+  "from": "https://freesound.org/s/173935/",
+  "title": "News Paper, open, fold, crinkle.mp3",
+  "by": "JohnsonBrandEditing",
+  "license": "CC0"
+ },
+ "crumple": {
+  "sec": 0.95,
+  "at": 0.115,
+  "from": "https://freesound.org/s/398897/",
+  "title": "paper - crumple 02.wav",
+  "by": "Anthousai",
+  "license": "CC0"
+ },
+ "flip": {
+  "sec": 0.59,
+  "at": 0.06,
+  "from": "https://freesound.org/s/319154/",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "by": "cmorris035",
+  "license": "CC0"
+ },
+ "flutter": {
+  "sec": 1.39,
+  "at": 0.125,
+  "from": "https://freesound.org/s/382654/",
+  "title": "Paper Fluttering.wav",
+  "by": "bbrocer",
+  "license": "CC0"
+ },
+ "glide": {
+  "sec": 0.93,
+  "at": 0.08,
+  "from": "https://freesound.org/s/402238/",
+  "title": "Simple Swoosh_04.wav",
+  "by": "s-cheremisinov",
+  "license": "CC0"
+ },
+ "letter": {
+  "sec": 0.5,
+  "at": 0.065,
+  "from": "https://freesound.org/s/341805/",
+  "title": "Letter Opening1.wav",
+  "by": "achase4u",
+  "license": "CC0"
+ },
+ "open": {
+  "sec": 0.56,
+  "at": 0.115,
+  "from": "https://freesound.org/s/341805/",
+  "title": "Letter Opening1.wav",
+  "by": "achase4u",
+  "license": "CC0"
+ },
+ "open2": {
+  "sec": 0.44,
+  "at": 0.04,
+  "from": "https://freesound.org/s/341805/",
+  "title": "Letter Opening1.wav",
+  "by": "achase4u",
+  "license": "CC0"
+ },
+ "pencil1": {
+  "sec": 0.45,
+  "at": 0.055,
+  "from": "https://freesound.org/s/278159/",
+  "title": "pencil_strokes.mp3",
+  "by": "sirrealist2",
+  "license": "CC0"
+ },
+ "pencil2": {
+  "sec": 0.69,
+  "at": 0.05,
+  "from": "https://freesound.org/s/249715/",
+  "title": "Pencil_on_paper_line.aif",
+  "by": "djwhity",
+  "license": "CC0"
+ },
+ "place1": {
+  "sec": 0.19,
+  "at": 0.085,
+  "from": "https://freesound.org/s/319154/",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "by": "cmorris035",
+  "license": "CC0"
+ },
+ "place2": {
+  "sec": 0.17,
+  "at": 0.06,
+  "from": "https://freesound.org/s/319154/",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "by": "cmorris035",
+  "license": "CC0"
+ },
+ "place3": {
+  "sec": 0.17,
+  "at": 0.05,
+  "from": "https://freesound.org/s/319154/",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "by": "cmorris035",
+  "license": "CC0"
+ },
+ "place4": {
+  "sec": 0.27,
+  "at": 0.175,
+  "from": "https://freesound.org/s/319154/",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "by": "cmorris035",
+  "license": "CC0"
+ },
+ "place5": {
+  "sec": 0.21,
+  "at": 0.085,
+  "from": "https://freesound.org/s/319154/",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "by": "cmorris035",
+  "license": "CC0"
+ },
+ "place6": {
+  "sec": 0.21,
+  "at": 0.1,
+  "from": "https://freesound.org/s/319154/",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "by": "cmorris035",
+  "license": "CC0"
+ },
+ "riffle": {
+  "sec": 1.31,
+  "at": 0.595,
+  "from": "https://freesound.org/s/202544/",
+  "title": "cards shuffling.wav",
+  "by": "deraj",
+  "license": "CC0"
+ },
+ "rip1": {
+  "sec": 0.49,
+  "at": 0.115,
+  "from": "https://freesound.org/s/429208/",
+  "title": "08 - Rasgar papel 2.wav",
+  "by": "MichaelGillighan",
+  "license": "CC0"
+ },
+ "rip2": {
+  "sec": 0.54,
+  "at": 0.025,
+  "from": "https://freesound.org/s/406401/",
+  "title": "PaperWariations-001.wav",
+  "by": "kretopi",
+  "license": "CC0"
+ },
+ "rip3": {
+  "sec": 0.39,
+  "at": 0.015,
+  "from": "https://freesound.org/s/406399/",
+  "title": "PaperWariations-002.wav",
+  "by": "kretopi",
+  "license": "CC0"
+ },
+ "slide": {
+  "sec": 0.59,
+  "at": 0.385,
+  "from": "https://freesound.org/s/412550/",
+  "title": "deck of cards.wav",
+  "by": "hmilleo",
+  "license": "CC0"
+ },
+ "snip1": {
+  "sec": 0.25,
+  "at": 0.06,
+  "from": "https://freesound.org/s/397609/",
+  "title": "Scissors cutting paper 2",
+  "by": "swordofkings128",
+  "license": "CC0"
+ },
+ "snip2": {
+  "sec": 0.32,
+  "at": 0.05,
+  "from": "https://freesound.org/s/397608/",
+  "title": "Scissors cutting paper 1",
+  "by": "swordofkings128",
+  "license": "CC0"
+ },
+ "tear": {
+  "sec": 0.58,
+  "at": 0.2,
+  "from": "https://freesound.org/s/178844/",
+  "title": "papertearing.wav",
+  "by": "j1987",
+  "license": "CC0"
+ },
+ "tick1": {
+  "sec": 0.19,
+  "at": 0.085,
+  "from": "https://freesound.org/s/319154/",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "by": "cmorris035",
+  "license": "CC0"
+ },
+ "tick2": {
+  "sec": 0.22,
+  "at": 0.095,
+  "from": "https://freesound.org/s/319154/",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "by": "cmorris035",
+  "license": "CC0"
+ },
+ "tick3": {
+  "sec": 0.26,
+  "at": 0.135,
+  "from": "https://freesound.org/s/319154/",
+  "title": "Index Card Flips (handle business paper mvmt) 02.wav",
+  "by": "cmorris035",
+  "license": "CC0"
+ },
+ "toss": {
+  "sec": 0.27,
+  "at": 0.04,
+  "from": "https://freesound.org/s/402657/",
+  "title": "Swish Toss",
+  "by": "deleted_user_6479820",
+  "license": "CC0"
+ },
+ "turn1": {
+  "sec": 0.83,
+  "at": 0.295,
+  "from": "https://freesound.org/s/211246/",
+  "title": "PageRustle",
+  "by": "Tomoyo Ichijouji",
+  "license": "CC0"
+ },
+ "turn2": {
+  "sec": 0.75,
+  "at": 0.045,
+  "from": "https://freesound.org/s/382654/",
+  "title": "Paper Fluttering.wav",
+  "by": "bbrocer",
+  "license": "CC0"
+ },
+ "turn3": {
+  "sec": 0.74,
+  "at": 0.36,
+  "from": "https://freesound.org/s/344433/",
+  "title": "Wrapping Paper Rustle",
+  "by": "Eipeiknip",
+  "license": "CC0"
+ },
+ "unfold": {
+  "sec": 0.85,
+  "at": 0.375,
+  "from": "https://freesound.org/s/332112/",
+  "title": "newspaper_open_point.wav",
+  "by": "rambler52",
+  "license": "CC0"
+ },
+ "post1": {
+  "sec": 0.33,
+  "at": 0.01,
+  "from": "https://freesound.org/s/215473/",
+  "title": "CardboardBoxes_03.wav",
+  "by": "JoeNovice",
+  "license": "CC0"
+ },
+ "post2": {
+  "sec": 0.29,
+  "at": 0.005,
+  "from": "https://freesound.org/s/215473/",
+  "title": "CardboardBoxes_03.wav",
+  "by": "JoeNovice",
+  "license": "CC0"
+ },
+ "post3": {
+  "sec": 0.28,
+  "at": 0,
+  "from": "https://freesound.org/s/215473/",
+  "title": "CardboardBoxes_03.wav",
+  "by": "JoeNovice",
+  "license": "CC0"
+ },
+ "stamp1": {
+  "sec": 0.3,
+  "at": 0.02,
+  "from": "https://freesound.org/s/215472/",
+  "title": "CardboardBoxes_04.wav",
+  "by": "JoeNovice",
+  "license": "CC0"
+ },
+ "stamp2": {
+  "sec": 0.35,
+  "at": 0.05,
+  "from": "https://freesound.org/s/215472/",
+  "title": "CardboardBoxes_04.wav",
+  "by": "JoeNovice",
+  "license": "CC0"
+ },
+ "stamp3": {
+  "sec": 0.31,
+  "at": 0.01,
+  "from": "https://freesound.org/s/215473/",
+  "title": "CardboardBoxes_03.wav",
+  "by": "JoeNovice",
+  "license": "CC0"
+ },
+ "flap1": {
+  "sec": 0.34,
+  "at": 0.035,
+  "from": "https://freesound.org/s/136544/",
+  "title": "DoorKnockerVarious.wav",
+  "by": "jmdh",
+  "license": "CC0"
+ },
+ "flap2": {
+  "sec": 0.19,
+  "at": 0.01,
+  "from": "https://freesound.org/s/136544/",
+  "title": "DoorKnockerVarious.wav",
+  "by": "jmdh",
+  "license": "CC0"
+ },
+ "flap3": {
+  "sec": 0.27,
+  "at": 0,
+  "from": "https://freesound.org/s/136544/",
+  "title": "DoorKnockerVarious.wav",
+  "by": "jmdh",
+  "license": "CC0"
+ },
+ "step1": {
+  "sec": 0.28,
+  "at": 0.025,
+  "from": "https://freesound.org/s/371017/",
+  "title": "Footsteps on carpet.wav",
+  "by": "theshuggie",
+  "license": "CC0"
+ },
+ "step2": {
+  "sec": 0.15,
+  "at": 0,
+  "from": "https://freesound.org/s/371017/",
+  "title": "Footsteps on carpet.wav",
+  "by": "theshuggie",
+  "license": "CC0"
+ },
+ "step3": {
+  "sec": 0.26,
+  "at": 0.025,
+  "from": "https://freesound.org/s/371017/",
+  "title": "Footsteps on carpet.wav",
+  "by": "theshuggie",
+  "license": "CC0"
+ },
+ "land1": {
+  "sec": 0.2,
+  "at": 0.04,
+  "from": "https://freesound.org/s/332112/",
+  "title": "newspaper_open_point.wav",
+  "by": "rambler52",
+  "license": "CC0"
+ },
+ "land2": {
+  "sec": 0.23,
+  "at": 0.03,
+  "from": "https://freesound.org/s/332112/",
+  "title": "newspaper_open_point.wav",
+  "by": "rambler52",
+  "license": "CC0"
+ },
+ "land3": {
+  "sec": 0.26,
+  "at": 0,
+  "from": "https://freesound.org/s/332112/",
+  "title": "newspaper_open_point.wav",
+  "by": "rambler52",
+  "license": "CC0"
+ }
+}
