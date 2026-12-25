@@ -36,7 +36,7 @@ else if (o.into) { const s = find(o.into); if (!s.into) stop(`"${s.id}" starts w
 else if (o.from !== undefined) { times = span(+o.from, +o.to, +o.n || 12); name = `from-${o.from}-to-${o.to}`; }
 else if (o.every) { times = []; for (let t = 0; t < total; t += +o.every) times.push(t); name = "every"; cols = 6; size = 400; }
 else times = T.map((s) => s.start + (s.look === null ? s.length * 0.8 : local(s, s.look, "look:")));
-const files = times.map((t, i) => path.join(out, o.at ? `at-${String(o.at).split(",")[i].replace(/[^\w.+-]/g, "-")}.jpg` : `_${i}.jpg`));
+const files = times.map((t, i) => path.join(out, o.at ? `at-${String(o.at).split(",")[i].replace(/[^\w.+-]/g, "-")}.jpg` : `_${process.pid}-${i}.jpg`)); /* several of these may run side by side */
 await run(times.map((t) => sceneAt(t).id), async (b, ids) => { for (const [i, t] of times.entries()) if (ids.includes(sceneAt(t).id)) { await b.js(`Film.seek(${t}); 0`); fs.writeFileSync(files[i], await b.shot({ quality: 90 })); } });
 if (!o.at) {
   const per = cols * (cols === 6 ? 5 : Math.ceil(Math.min(times.length, 24) / cols)), rows = per / cols;

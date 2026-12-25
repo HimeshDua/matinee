@@ -15,7 +15,7 @@ export async function build(dir, o = {}) {
   let html = eng("page.html");
   for (const [k, v] of Object.entries({ TITLE: String(info.title || "Film").replace(/</g, "&lt;"), FONTS: await fonts(dir, names), INFO: safe(JSON.stringify(info)), VOICE: safe(JSON.stringify(voice)), FILES: JSON.stringify(files), ENGINE: safe(eng("film.js")), KIT: safe(eng("kit.js") + "\n" + eng("cast.js")), WORLD: safe(world), SCENES: safe(read("scenes.js")), PLAYER: safe(eng("player.js")) })) html = put(html, k, v);
   if (o.oneFile && info.sound) html = html.replace(/"sound":"out\/sound\.mp3"/, () => `"sound":"data:audio/mpeg;base64,${fs.readFileSync(path.join(dir, "out/sound.mp3")).toString("base64")}"`);
-  const out = path.join(dir, o.oneFile ? "out/film-page.html" : "index.html"); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, html);
+  const out = path.join(dir, o.oneFile ? "out/film-page.html" : "index.html"); fs.mkdirSync(path.dirname(out), { recursive: true }); if (!fs.existsSync(out) || fs.readFileSync(out, "utf8") !== html) { const half = `${out}.${process.pid}`; fs.writeFileSync(half, html); fs.renameSync(half, out); } /* in one step, so that another tool never reads half a page */
   return out;
 }
 /* Google Fonts are downloaded once and kept in fonts/, so every render uses the same letters, also offline. */
