@@ -66,12 +66,12 @@ else if (cmd === "cut") {
     L.forEach((l, i) => {
       const a = Math.max(i ? edges[i - 1][1] : 0, edges[i][0] - 0.035), z = Math.min(i + 1 < L.length ? edges[i + 1][0] : D, edges[i][1] + 0.09), cut = x.slice(Math.round(a * FS), Math.round(z * FS)), len = cut.length / FS;
       for (let q = 0, n = Math.round(0.006 * FS); q < n; q++) { cut[q] *= q / n; cut[cut.length - 1 - q] *= q / n; }
-      const speech = [edges[i][0] - a, edges[i][1] - a], t = l.words.map((_, j) => { const h = l.say?.[j].h; return h ? h.start - a : null; }), W = l.words.map((w) => w.replace(/[^\p{L}\p{N}]/gu, "").length + 1 + (w.match(/\d/g) || []).length * 2);
+      const speech = [edges[i][0] - a, edges[i][1] - a], soft = steady(cut, LEVEL, cfg.level ?? 0.7), t = l.words.map((_, j) => { const h = l.say?.[j].h; return h ? h.start - a : null; }), W = l.words.map((w) => w.replace(/[^\p{L}\p{N}]/gu, "").length + 1 + (w.match(/\d/g) || []).length * 2);
       t[0] = speech[0]; for (let j = 1; j < t.length; j++) if (t[j] === null || t[j] <= t[j - 1] || t[j] >= speech[1]) t[j] = null;
       for (let j = 1; j < t.length; j++) if (t[j] === null) { let e = j; while (e < t.length && t[e] === null) e++; const end = e < t.length ? t[e] : speech[1], sum = W.slice(j - 1, e).reduce((p, q) => p + q, 0); let c = 0; for (let q = j; q < e; q++) { c += W[q - 1]; t[q] = t[j - 1] + ((end - t[j - 1]) * c) / sum; } }
       const loud = Array.from({ length: Math.ceil(len * 20) }, (_, q) => rms(cut, (q / 20) * FS, ((q + 1.6) / 20) * FS)), top = Math.max(...loud) || 1;
       const hushAfter = i + 1 < L.length && !l.last ? edges[i + 1][0] - edges[i][1] : 0.45;
-      (out.scenes[l.id] ||= [])[l.k] = { text: l.text, len: +len.toFixed(3), from: +put(cut).toFixed(4), gap: +Math.max(0.12, Math.min(0.6, Math.max(0.3, hushAfter)) - 0.12).toFixed(3), words: t.map((q) => +q.toFixed(3)), loud: loud.map((q) => Math.min(9, Math.round((q / top) * 9))) };
+      (out.scenes[l.id] ||= [])[l.k] = { text: l.text, len: +len.toFixed(3), from: +put(soft).toFixed(4), gap: +Math.max(0.12, Math.min(0.6, Math.max(0.3, hushAfter)) - 0.12).toFixed(3), words: t.map((q) => +q.toFixed(3)), loud: loud.map((q) => Math.min(9, Math.round((q / top) * 9))) };
       if (l.say && l.got < 0.6) { poor++; console.log(`LISTEN take ${tk.take} at ${mmss(a)}: "${l.text}" was heard as "${heard.filter((h) => h.start >= a - 0.05 && h.start < z).map((h) => h.text).join(" ")}"`); }
     });
     console.log(`Take ${tk.take}: ${L.length} lines, ${D.toFixed(1)} s, ${lvl.lufs} LUFS before, ${heard ? "word times from the transcript" : "no transcript, lines found by their pauses"}`);
@@ -123,3 +123,12 @@ function byPauses(L, holes, D) {
 function pitch(x, rate) { const W = Math.round(rate * 0.035), lo = Math.floor(rate / 420), hi = Math.floor(rate / 60), hop = Math.round(rate * 0.02), f0 = [], lev = []; for (let s = 0; s + W + hi < x.length; s += hop) lev.push(rms(x, s, s + W)); const gate = [...lev].sort((a, b) => a - b)[Math.floor(lev.length * 0.95)] * 0.12;
   lev.forEach((v, k) => { if (v < gate) return; const s = k * hop, c = new Float32Array(hi + 1); let run = 0; for (let l = 1; l <= hi; l++) { let d = 0; for (let i = 0; i < W; i++) d += (x[s + i] - x[s + i + l]) ** 2; run += d; c[l] = (d * l) / (run || 1); } let l = lo; while (l <= hi && c[l] > 0.15) l++; if (l > hi) return; while (l < hi && c[l + 1] < c[l]) l++; f0.push(rate / l); });
   f0.sort((a, b) => a - b); const q = (p) => f0[Math.floor((f0.length - 1) * p)] || 1; return { hz: Math.round(q(0.5)), move: Math.round(12 * Math.log2(q(0.9) / q(0.1))), sec: x.length / rate }; }
+
+/* A shout and a whisper in one take can be 18 dB apart, and then the quiet punch line is lost under the music. This pulls slow loudness (about a second) toward the level of the film: 0 leaves the line alone, 1 makes all equal. */
+function steady(x, level, much) {
+  if (!much) return x; const H = Math.round(FS * 0.05), n = Math.ceil(x.length / H), P = Array.from({ length: n }, (_, i) => { let q = 0, c = 0; for (let j = i * H; j < (i + 1) * H && j < x.length; j++) { q += x[j] ** 2; c++; } return q / (c || 1); });
+  const g = P.map((_, i) => { const w = P.slice(Math.max(0, i - 11), i + 12), top = Math.max(...w); if (top < 1e-6) return 0; const k = w.filter((q) => q > top / 100), l = 10 * Math.log10(k.reduce((p, q) => p + q, 0) / k.length); return Math.max(-7, Math.min(11, (level - 1 - l) * much)); });
+  const m = g.map((_, i) => { const w = g.slice(Math.max(0, i - 6), i + 7); return w.reduce((p, q) => p + q, 0) / w.length; }), y = new Float32Array(x.length);
+  for (let i = 0; i < x.length; i++) { const u = i / H, a = Math.floor(u), d = m[a] + ((m[a + 1] ?? m[a]) - m[a]) * (u - a), v = x[i] * 10 ** (d / 20), s = Math.abs(v); y[i] = s > 0.7 ? Math.sign(v) * (0.7 + 0.25 * Math.tanh((s - 0.7) / 0.25)) : v; }
+  return y;
+}

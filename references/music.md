@@ -89,7 +89,7 @@ Make two or three takes of the first chapter (the yes to the cost covers them), 
 
 `mix.mjs` does it (or `music.mjs fit` alone). It adds or takes out whole bars where two moments sound the same, joins them on a beat, and lands the last chord on the last word. `match` below about 0.8 is a clean join. Over 1: listen to it, or use another take. `"land": "home:asleep"` puts the last chord on a moment instead of the last word: the lamp that goes out, the eyes that close. An empty file is silence on purpose. When scenes change later, it fits again without a new song.
 
-Levels are built in: the voice at -17 LUFS, music 9 dB under it between lines and 14 under it while someone talks, a little louder at the start and the end.
+Levels are built in: the voice at -17 LUFS, music 9 dB under it between lines and about 17 under it while someone talks (`"dip"` in the music part of film.json), a little louder at the start and the end.
 
 ## 6. Which tool
 

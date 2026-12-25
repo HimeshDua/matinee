@@ -14,7 +14,7 @@ The common failure is a website that moves: a heading in the middle, three round
 
 1. **It is a story.** Someone wants something, something stands in the way, somebody acts, something changes. Good and bad both appear.
 2. **Every frame is a place.** Objects with weight, light from one side, something in front and something behind. A feature is a thing people can lift, break or open.
-3. **It has its own personality.** Another world, palette, voice and music than the last film here. Chosen because the story asks for it.
+3. **It has its own personality, and it fits who it is about.** Another world, palette, voice and music than the last film here. Chosen because the person and the time of the story ask for it: a young person who works with software today gets a film that looks and sounds like today.
 4. **Every fact is true and has a source.** Names, numbers, status. Nothing unreleased is shown as live. No invented people, causes or quotes.
 5. **The user chose the look and the voice** by seeing and hearing them, not from a description.
 6. **You looked at it.** Frames opened, problems fixed. You cannot hear, so you say so and ask the user to listen.
@@ -61,17 +61,19 @@ If nobody can answer ("you pick", "no time for questions"), decide yourself and 
 
 ### 3. Write the story
 
+First fill the card "Who is this about" in story.md: age, year, how they dress and talk, what the people watching look at every day. The look, the voice and the pace are chosen from this card.
+
 Follow story.md: the line that says what is interesting, the beats joined by "but" and "therefore", then the script with word cues. Pick one main story and give it room. Small things share one lively scene.
 
 ### 4. Offer three looks and a few voices
 
-**Looks.** Choose three worlds that differ in material, light and mood, and that each fit this story for a reason you can say in one sentence. At least one should be a surprise. Do not describe them only: build the opening shot of *this* film in each (one shot each, rough but real) and show the three pictures side by side (`look.mjs --compare`). If the user already named a style, make three takes on that style.
+**Looks.** Choose three worlds that differ in material, light and mood, and that each pass the time test in worlds.md: would this person hang this picture in their own room today? Say in one sentence why each fits *them*. At least one should be a surprise in its idea, never in its century. Do not describe them only: build the opening shot of *this* film in each (one shot each, rough but real) and show the three pictures side by side (`look.mjs --compare`). If the user already named a style, make three takes on that style.
 
 **Voices.** Always ask, because a voice is taste. Suggest about three that match the narrator's size, age and energy, record the same lines from this script with each (paid tool: only after their yes to the cost), and give one page to compare them by ear. voice.md has the casting card. For a small, childlike character that is a light, bright, slightly boyish voice. For an old lighthouse keeper it is something else.
 
 If no voice tool is there, describe the three in one line each and offer the ways to get them (voice.md, "Nothing at all").
 
-Ask for both choices together. Use the tool for asking questions when you have one. Then stop and wait, unless the user said to go on without them.
+Ask for both choices together. Use the tool for asking questions when you have one. Show the looks as short moving clips with a real voice and music when you can (10 to 20 seconds, the same words in each): energy cannot be judged from a still. Then stop and wait, unless the user said to go on without them. A choice from a list of names is not enough: somebody who picks "miniature painting" or "Lily" in a dialog has not seen or heard the film yet.
 
 ### 5. Build the silent storyboard
 

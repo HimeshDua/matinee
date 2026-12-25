@@ -19,6 +19,16 @@ Look at the narrator and the world, and fill this card before you listen to anyt
 
 Examples of the thinking, not a list to pick from: a small fluffy mascot gets a light, boyish or girlish adult voice, about 175 to 240 Hz. A gatekeeper made of shadow gets a low one, close to the microphone. A chalk teacher gets a dry, amused one. A crew of felt mice may get a grandmother.
 
+**Energy first.** Decide it from the purpose, not from the genre you had in mind. A film that should cheer people up needs a voice that is happy to be there.
+
+| Purpose | Words a minute | Talking | Read |
+|---|---|---|---|
+| cheer up, launch, roast, party | 150 to 180 | 75 percent of the film or more | big pitch moves, real shouting on the name, dry only on the punch line |
+| story of a week | 120 to 145 | 60 to 75 percent | warm, curious |
+| night, mystery, memory | 85 to 115 | about half | close and low |
+
+A whispered or hushed voice for a whole film is a risk: it sounds like no excitement at all. Use it for one scene, as a contrast.
+
 Take an adult voice that sits high for a childlike character. Real children's voices are not needed, and cloned ones are out of the question.
 
 Do not take the voice of the last film again, unless it is the same narrator in a series. Do not take the most famous stock voice because you know its name.
@@ -76,6 +86,8 @@ uv run --python 3.12 --with kokoro-onnx --with soundfile python say.py
 
 `voice.mjs cut` evens the loudness, finds every line and word, and writes `voice/voice.json`. The film then has its real length, and every cue sits on its word. It works without a transcript too: it finds lines by their pauses, and words by their letters (usually within 0.1 s).
 
+- **Names in the transcript are the best check you have without ears.** A name can come back as an ordinary word with one voice and be right with another. Send the name as IPA between slashes and check it again for each voice.
+- A loud line and a whisper in one take can be 18 dB apart. Bring the lines closer together, or the quiet punch line is lost under the music. Measure each line against the music: 12 dB or more, also for the soft ones.
 - `LISTEN` lines were heard differently than written. Names often are. Play those seconds, or ask the user to.
 - Look at the whole sheet again. Scenes are shorter or longer now. Cut a scene where the picture waits for nothing.
 - Long version still too long? Cut words, never speed up the voice.

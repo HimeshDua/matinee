@@ -1,6 +1,6 @@
 # Worlds: a new personality for every film
 
-Contents: [What a world is](#what-a-world-is) · [Choosing three](#choosing-three-to-offer) · [Built worlds](#worlds-that-are-built) · [Making it yours](#making-a-built-world-yours) · [Inventing one](#inventing-a-world) · [Color](#color) · [Ideas](#ideas-that-are-not-built) · [Software into things](#software-into-things)
+Contents: [What a world is](#what-a-world-is) · [The time test](#the-time-test) · [Choosing three](#choosing-three-to-offer) · [Built worlds](#worlds-that-are-built) · [Making it yours](#making-a-built-world-yours) · [Inventing one](#inventing-a-world) · [Color](#color) · [Ideas](#ideas-that-are-not-built) · [Software into things](#software-into-things)
 
 ## What a world is
 
@@ -8,10 +8,22 @@ One material, one light, one way of moving, one way of changing the picture, one
 
 Nothing here is the house style: not paper, not pastel colors, not a mascot, not any voice.
 
+## The time test
+
+A look carries an age. Before beauty, ask whose age it is.
+
+1. **When does the story happen, and how old is the person?** Take both from the card in story.md.
+2. **Someone young, or work that happens now:** the look comes from now. What do they watch, wear, scroll and open every day? 3D animated films, bold poster design in motion, product films, game worlds, live shows, sharp collage of today's things. Their clothes, phone, earbuds, screens and rooms are from this year.
+3. **Old crafts and historic painting** (miniature, engraving, lace shadow play, sepia, parchment, old theatre) are for old stories: history, a founder long ago, an anniversary, a memorial, somebody older who loves that craft, or when the user asks for it. On a young colleague they look like a costume, and the joke turns against the film.
+4. **Culture is not a century.** Somebody from Lahore, Kyoto or Lagos lives in this year too. Never reach for the heritage style of a country because of a name or a passport.
+5. The built worlds in this skill lean to handmade and old. For a film about today, take one only when the person would pick it, or invent a modern one.
+
+A film once painted a young tech founder as a court miniature. It was careful work, and it got 5 out of 10 at first sight: wrong age, wrong time.
+
 ## Choosing three to offer
 
 1. Look at the film folders next to yours. Leave out their worlds, their main colors and their type.
-2. Take three that differ in at least four of these: material, light or dark, warm or cold, flat or deep, drawn or built, loud or quiet, old or new.
+2. Take three that differ in at least four of these: material, light or dark, warm or cold, flat or deep, drawn or built, loud or quiet, close or wide. All three pass the time test.
 3. One is the natural choice for the story. One is close to the people who watch. One is a surprise that still fits. For each, one sentence that says why it fits *this* story.
 4. Build the opening shot of this film in each: a folder for each try inside the film (`new.mjs my-film/tries/felt --world felt`), one scene. Look at each one full size (`look.mjs --at`), and at its 12 moments (`--scene`) if something moves: a string that hangs in the air too early is only seen there. A weak try is not shown, it is improved or replaced. Three or four rounds are normal.
 5. Show the three together: `look.mjs --compare my-film/tries/felt,my-film/tries/board,my-film/tries/match`. One line for each. Say which one you would take.
@@ -71,6 +83,24 @@ Do not start with a palette from memory. The usual ones (four friendly brand col
 5. **Check:** squint at a small picture. Is the most important thing the strongest contrast? Is every written word at least 4.5 to 1 against what is behind it? Put your frame beside the last film: would someone know they are different films from the colors alone?
 
 If the brand has a color, give it to one important thing. The world does not have to wear it.
+
+## Modern looks
+
+For people and work of today. Each needs the same care about material, light and depth as a handmade one.
+
+| Look | Real because | Good for | Watch out for |
+|---|---|---|---|
+| 3D cartoon film | soft light, knit and skin you can almost touch, squash and stretch, a real set with depth | a portrait, a friendly roast, a launch | a cut-out that slides like a sticker: bend it, give it weight, shadow and reflection |
+| Poster in motion | one huge typeface, flat fields, daring crops, hard cuts on the beat | speed, jokes, lists of facts | calm corporate motion graphics |
+| Product film | near black, one hard light, macro shots, heavy slow camera with fast cuts | parody of seriousness, one object or one person | empty gloss with no story |
+| Live show or game world | crowd, stage, levels, a boss, score by things and not by numbers | wins, a week with many people | copying a known game or show |
+
+**Pictures from an image model** make a modern 3D look possible. What worked:
+
+- Make one figure first and get the face right (age, hair, clothes of this year). Then make every other pose as an edit of the first picture, or with it as the reference, so it stays one person. Ask for "exactly the same pose, position and size" when only the face changes: scenes that are already built keep working.
+- Ask for one flat green background, then cut it out by "greener than red and blue". Keying by color distance makes dark hair and trousers see-through.
+- Describe a real person only in general words, without a name or a photo, unless they said yes to more. It stays a friendly cartoon.
+- Look at the figure on a loud color before you use it: holes and green edges show there.
 
 ## Ideas that are not built
 

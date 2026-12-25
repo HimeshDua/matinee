@@ -1,7 +1,7 @@
 /* Voice, sounds and music in one track: out/sound.wav for the film, out/sound.mp3 for the preview, out/captions.srt.
    node mix.mjs [--no-music] [--no-sounds] [--no-air] [--lufs -15]
    node mix.mjs --list      also prints every sound of every scene with its second, to see what can go
-   Levels live here so nobody has to guess: voice -17 LUFS, music 9 dB under it between lines and 14 dB under it while someone talks, sounds 5 dB softer under spoken words, the air of a place far below everything. */
+   Levels live here so nobody has to guess: voice -17 LUFS, music 9 dB under it between lines and about 17 dB under it while someone talks ("dip" in the music part of film.json, 8 dB), sounds 5 dB softer under spoken words, the air of a place far below everything. */
 import fs from "node:fs"; import path from "node:path"; import { SKILL, FS, args, filmDir, load, saveWav, loudness, gain, db, rms, ff, readJson, mmss } from "./lib/common.mjs"; import { build } from "./build.mjs"; import { timesOf, inGroups } from "./lib/browser.mjs"; import { fit } from "./music.mjs"; import { rngOf } from "./lib/rng.mjs";
 const o = args(), dir = filmDir(o), info = readJson(path.join(dir, "film.json")); await build(dir); const { T, total } = await timesOf(dir), prob = new Set(), cues = (await inGroups(dir, T, T.map((s) => s.id), async (b, ids) => { (await b.js("Film.problems")).forEach((p) => prob.add(p)); return b.js(`Film.cueSheet(${JSON.stringify(ids)})`); }, { size: 4 })).flat().sort((a, c) => a.at - c.at); prob.forEach((p) => console.log("PROBLEM", p));
 const N = Math.ceil(total * FS), out = path.join(dir, "out"), work = path.join(out, "tracks"); fs.mkdirSync(work, { recursive: true });
@@ -33,7 +33,7 @@ if (!o["no-sounds"] && !o["no-air"]) for (let i = 0; i < T.length; ) {
 let music = o["no-music"] ? null : await fit(dir, T, total);
 if (music) {
   const f = path.join(work, "music.wav"); saveWav(f, music, 2); const g = gain(-26 - loudness(f).lufs), first = talk[0]?.[0] ?? 0, last = talk.at(-1)?.[1] ?? total; let e = 1;
-  for (let i = 0; i < N; i++) { if (i % 64 === 0) { const t = i / FS; e = g * gain(-5 * env(t, 0.4, 0.7) + 3 * Math.max(Math.min(1, Math.max(0, (first - t) / 0.8)), Math.min(1, Math.max(0, (t - last) / 0.8)))); } music[i * 2] *= e; music[i * 2 + 1] *= e; }
+  for (let i = 0; i < N; i++) { if (i % 64 === 0) { const t = i / FS; e = g * gain(-(info.music.dip ?? 8) * env(t, 0.4, 0.7) + 3 * Math.max(Math.min(1, Math.max(0, (first - t) / 0.8)), Math.min(1, Math.max(0, (t - last) / 0.8)))); } music[i * 2] *= e; music[i * 2 + 1] *= e; }
 }
 /* all together */
 const mix = new Float32Array(N * 2); for (let i = 0; i < N; i++) for (let k = 0; k < 2; k++) mix[i * 2 + k] = (voice[i] + air[i] + sfx[i * 2 + k] + (music ? music[i * 2 + k] : 0)) * 0.6;
@@ -43,7 +43,7 @@ const master = (g) => ff("-i", raw, "-af", `volume=${g.toFixed(2)}dB,aresample=9
 const stamp = (t) => `${String(Math.floor(t / 3600)).padStart(2, "0")}:${String(Math.floor(t / 60) % 60).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")},${String(Math.floor((t % 1) * 1000)).padStart(3, "0")}`; let i = 0;
 fs.writeFileSync(path.join(out, "captions.srt"), lines.flatMap((l) => l.pieces.map((p, k) => `${++i}\n${stamp(p.at)} --> ${stamp(k + 1 < l.pieces.length ? l.pieces[k + 1].at : l.at + l.len + 0.15)}\n${p.text}\n`)).join("\n"));
 const names = [...used.keys()]; if (names.length) fs.writeFileSync(path.join(out, "credits.md"), `# Sounds in this film\n\n${names.map((k) => `- ${k}: "${books[k].title}" by ${books[k].by}, ${books[k].license}, ${books[k].from}`).join("\n")}\n\nRecordings marked CC0 come from Freesound through the FSD50K collection (CC BY 4.0).\n`);
-console.log(`${mmss(total)}, ${l1.lufs} LUFS, peak ${l1.peak} dB. ${lines.length - silent} of ${lines.length} lines have a voice. ${n} sounds, ${(n / (total / 60)).toFixed(0)} a minute.${music ? ` Music is ${(loudOf(voice, 1) - loudOf(music, 2, talk)).toFixed(0)} dB under the voice while it talks (12 to 17 is right).` : " No music."}`);
+console.log(`${mmss(total)}, ${l1.lufs} LUFS, peak ${l1.peak} dB. ${lines.length - silent} of ${lines.length} lines have a voice. ${n} sounds, ${(n / (total / 60)).toFixed(0)} a minute.${music ? ` Music is ${(loudOf(voice, 1) - loudOf(music, 2, talk)).toFixed(0)} dB under the voice while it talks (14 to 20 is right).` : " No music."}`);
 if (missing.size) console.log(`No sound file for: ${[...missing].join(", ")}. Make them with sound.mjs, or choose from sound.mjs list.`);
 { const x = load(wav), h = Math.round(FS / 10), holes = []; let a = -1; for (let i = 0; i * h < x.length; i++) { const dead = rms(x, i * h, (i + 1) * h) < 0.0004; if (dead && a < 0) a = i; if ((!dead || (i + 1) * h >= x.length) && a >= 0) { if (i - a >= 15 && i * h < x.length - 2 * FS) holes.push(`${mmss(a / 10)} for ${((i - a) / 10).toFixed(1)} s`); a = -1; } } if (holes.length) console.log(`Total silence, as if the film were broken, at: ${holes.slice(0, 6).join(", ")}. Give those scenes an air (sound.md), or a small sound, unless you mean it.`); }
 if (o.list) for (const s of T) console.log(`${s.id}: ${cues.filter((c) => c.at >= s.start - 0.01 && c.at < s.start + s.length - 0.01).map((c) => `${c.id} ${mmss(c.at)}`).join(", ") || "none"}`);

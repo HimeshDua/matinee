@@ -21,7 +21,7 @@ my-film/
 
 Start with `node <skill>/scripts/new.mjs my-film --world paper --title "..."`. `--world blank` gives an empty world to fill.
 
-Fields of `film.json`: `title`, `world`, `mood`, `voice`, `music`, `air` (for every scene without its own), `captions: false` (none in the picture, `out/captions.srt` is still written), `tail` (seconds after the last word, 1.2), `fps` (60), `lufs` (loudness, -15).
+Fields of `film.json`: `title`, `world`, `mood`, `voice`, `music`, `air` (for every scene without its own), `captions: false` (none in the picture, `out/captions.srt` is still written), `tail` (seconds after the last word, 1.2), `fps` (60), `lufs` (loudness, -15), `pace: "lively"` (a loud, quick film: `check.mjs` then asks for energy instead of calm).
 
 ## The one rule
 

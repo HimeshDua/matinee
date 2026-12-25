@@ -4,6 +4,8 @@ Contents: [Your own pass](#your-own-pass) · [Fresh eyes](#fresh-eyes) · [Facts
 
 ## Your own pass
 
+Before anything else, the ten second question: **would the person it is about, at their age and in this year, be proud to post this?** If the look or the voice belongs to another time or another mood, stop. No repair of details helps then.
+
 1. `check.mjs`. Each FIX gets fixed. Each LOOK gets a decision.
 2. `look.mjs --every 0.83`, and open all sheets (a round second hits the same beat again and again). Then `--from 41 --to 43` for each hit, stamp and flight: a thing cut by the edge at the wrong moment is only seen there. Go through them like a stranger who sees the film with the sound off.
    - Where are we, who do we look at, what changed? For each scene.

@@ -46,6 +46,18 @@ The column "what we see" is the heart. If you can only write "text appears" or "
 
 ## 4. People
 
+**Who is this about?** When the film has a main person, fill this card first and let the user correct it:
+
+| | |
+|---|---|
+| Age, and the year of the story | ask, or take it from the user's words, never from a guess about a title such as "founder" |
+| How they look and dress today | from a photo or a hint: hair, beard, glasses, what is on their wrist |
+| How they talk, what they find funny | dry, loud, quick, memes, football |
+| What they and the viewers watch every day | that is the picture language they read fastest |
+| The feeling at the end | proud, seen, still laughing |
+
+The look, the voice, the speed and the jokes must all fit this one card.
+
 - Name people for finding, asking, building, testing and fixing, at the moment they do it: "Priya noticed the stamp was backwards." Not as a list at the end. Reporters and testers count.
 - Two to four named people in three minutes. Each has one want, one visible trait and one tool, so they are known without a label.
 - **Name people for the good. Name things for the bad.** The villain is a gap, a wrong assumption, a trap. It gets a body. "The door trusted every key" is fair. "Tom broke the door" is not.
