@@ -16,7 +16,7 @@ A look carries an age. Before beauty, ask whose age it is.
 2. **Someone young, or work that happens now:** the look comes from now. What do they watch, wear, scroll and open every day? 3D animated films, bold poster design in motion, product films, game worlds, live shows, sharp collage of today's things. Their clothes, phone, earbuds, screens and rooms are from this year.
 3. **Old crafts and historic painting** (miniature, engraving, lace shadow play, sepia, parchment, old theatre) are for old stories: history, a founder long ago, an anniversary, a memorial, somebody older who loves that craft, or when the user asks for it. On a young colleague they look like a costume, and the joke turns against the film.
 4. **Culture is not a century.** Somebody from Lahore, Kyoto or Lagos lives in this year too. Never reach for the heritage style of a country because of a name or a passport.
-5. The built worlds in this skill lean to handmade and old. For a film about today, take one only when the person would pick it, or invent a modern one.
+5. Three built worlds are from now: `bignight`, `loud` and `premium`. The others lean to handmade and old. For a film about today, take one of those only when the person would pick it, or invent a modern one.
 
 A film once painted a young tech founder as a court miniature. It was careful work, and it got 5 out of 10 at first sight: wrong age, wrong time.
 
@@ -44,8 +44,11 @@ You may offer built worlds, invented ones, or a mix. A world you invent for the 
 | `blueprint` | an engineer's drawing that starts to work under a lamp | how it works inside, a process, one wrong part | nature, food, stories without a mechanism | `night` Prussian blue, `linen` cream sheet, `umber` brown and teal |
 | `pinboard` | a detective's cork board and one red string | a bug hunt, a wrong number, an audit, who did this | feature lists, parties, no question | `lamp` amber, `rain` cold, `heat` dry |
 | `theatre` | a tinted paper toy theatre with footlights | an opening night, work behind the scenes, a rule that falls | serious incidents, step by step tours | `gaslight` red and gold, `frost` blue and bone, `harlequin` green and yellow |
+| `bignight` | a cartoon launch show in a real hall, with a crowd and a screen wall that plays along | people, teams, a welcome, a roast, fun | bad news, calm explainers, exact screens | `sunset` coral and orange, `lagoon` green and blue, `velvet` raspberry |
+| `loud` | a street poster campaign that moves, letters as big as the frame | launches, facts with speed, jokes, under a minute | sad or soft stories, long sentences | `tomato` red and acid yellow, `pool` blue and yellow, `lime` lime and pink |
+| `premium` | a dark product film, one hard lamp over one thing | the first look at a product, one object, a parody of seriousness | many people, long lists | `amber` warm, `steel` cold blue, `dawn` red pink |
 
-Each folder in `worlds/` has `world.md` (how to use it), `look.jpg` (open it), `world.js` (copied into your film by `new.mjs --world <name>`) and `sample.js` (a short film: read it to see how scenes are staged, do not reuse its scenes). They are starting points of good quality, not templates. The film gets its own places, props and people.
+Each folder in `worlds/` has `world.md` (how to use it), `look.jpg` (open it), `world.js` (copied into your film by `new.mjs --world <name>`, with the folder `images` if there is one) and `sample.js` (a short film: read it to see how scenes are staged, do not reuse its scenes). They are starting points of good quality, not templates. The film gets its own places, props and people.
 
 ## Making a built world yours
 
@@ -90,9 +93,9 @@ The owner of this skill saw the same 20 seconds in three looks, with the same vo
 
 | The film is for | Start with | What makes it work |
 |---|---|---|
-| A person, a team, making people laugh | **The big night**: a 3D cartoon figure on a real stage, a crowd with phones, a screen wall that plays along, confetti | The wall and the crowd react to every word, so each joke lands twice. The stage can turn into any place |
-| A launch: something is out now | **Loud**: giant words that fill the frame, flat strong colors, one cut-out figure who stands on, hides behind and is squeezed by the letters | One word or idea per beat, hard cuts on the voice, no calm moment before the joke. Best under a minute |
-| The first look at a product | **Premium**: near black, macro shots of the real thing, one hard light that sweeps, thin type, a slow heavy camera with fast cuts | Hide the thing, show parts, then all lights on. Detail is the star, words are few |
+| A person, a team, making people laugh | **The big night** (`bignight`): a 3D cartoon figure on a real stage, a crowd with phones, a screen wall that plays along, confetti | The wall and the crowd react to every word, so each joke lands twice. The stage can turn into any place |
+| A launch: something is out now | **Loud** (`loud`): giant words that fill the frame, flat strong colors, one cut-out figure who stands on, hides behind and is squeezed by the letters | One word or idea per beat, hard cuts on the voice, no calm moment before the joke. Best under a minute |
+| The first look at a product | **Premium** (`premium`): near black, macro shots of the real thing, one hard light that sweeps, thin type, a slow heavy camera with fast cuts | Hide the thing, show parts, then all lights on. Detail is the star, words are few |
 
 Two rules that go with it:
 - The look is a starting point, never a template. Every film gets its own palette, place, props, voice and music, or two launches look like one.
@@ -104,10 +107,10 @@ For people and work of today. Each needs the same care about material, light and
 
 | Look | Real because | Good for | Watch out for |
 |---|---|---|---|
-| 3D cartoon film | soft light, knit and skin you can almost touch, squash and stretch, a real set with depth | a portrait, a friendly roast, a launch | a cut-out that slides like a sticker: bend it, give it weight, shadow and reflection |
-| Poster in motion | one huge typeface, flat fields, daring crops, hard cuts on the beat | speed, jokes, lists of facts | calm corporate motion graphics |
-| Product film | near black, one hard light, macro shots, heavy slow camera with fast cuts | parody of seriousness, one object or one person | empty gloss with no story |
-| Live show or game world | crowd, stage, levels, a boss, score by things and not by numbers | wins, a week with many people | copying a known game or show |
+| 3D cartoon film (built: `bignight`) | soft light, knit and skin you can almost touch, squash and stretch, a real set with depth | a portrait, a friendly roast, a launch | a cut-out that slides like a sticker: bend it, give it weight, shadow and reflection |
+| Poster in motion (built: `loud`) | one huge typeface, flat fields, daring crops, hard cuts on the beat | speed, jokes, lists of facts | calm corporate motion graphics |
+| Product film (built: `premium`) | near black, one hard light, macro shots, heavy slow camera with fast cuts | parody of seriousness, one object or one person | empty gloss with no story |
+| Live show (built: `bignight`) or game world | crowd, stage, levels, a boss, score by things and not by numbers | wins, a week with many people | copying a known game or show |
 
 **Pictures from an image model** make a modern 3D look possible. What worked:
 

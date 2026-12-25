@@ -32,9 +32,15 @@ Claude reads your notes, tickets or pull requests, and asks a few questions. The
 
 ## Styles
 
-Nine styles come with it: paper, shadow, felt, print, chalk, comic, blueprint, pinboard and theatre. It can also invent a new one for your story.
+Twelve styles come with it, and it can invent a new one for your story.
 
-![The nine styles](docs/nine-styles.jpg)
+Three look like today: **bignight** (a cartoon launch show, for people and fun), **loud** (giant moving type, for launches) and **premium** (a dark product film, for a first look).
+
+![The three modern styles](docs/modern-styles.jpg)
+
+Nine look made by hand: paper, shadow, felt, print, chalk, comic, blueprint, pinboard and theatre.
+
+![The nine handmade styles](docs/nine-styles.jpg)
 
 ## What is inside
 
@@ -44,5 +50,5 @@ Nine styles come with it: paper, shadow, felt, print, chalk, comic, blueprint, p
 | `references/` | Guides for story, look, staging, sound, voice, music and review |
 | `worlds/` | The styles |
 | `engine/`, `scripts/` | The film engine and the tools that check, mix and render |
-| `assets/sounds/` | 180 real recordings, free to use (CC0). Sources are in [CREDITS.md](assets/sounds/CREDITS.md) |
+| `assets/sounds/` | 198 real recordings, free to use (CC0). Sources are in [CREDITS.md](assets/sounds/CREDITS.md) |
 | `evals/` | Test stories, all invented |

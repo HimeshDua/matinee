@@ -1,6 +1,6 @@
 # Sound: the material you can hear
 
-Contents: [What to sound](#what-gets-a-sound) · [A material voice](#a-material-voice) · [The air](#the-air-of-a-place) · [Get and cut](#get-and-cut) · [Sync](#sync) · [Levels](#levels)
+Contents: [What to sound](#what-gets-a-sound) · [A material voice](#a-material-voice) · [The air](#the-air-of-a-place) · [A live audience](#a-live-audience) · [Get and cut](#get-and-cut) · [Sync](#sync) · [Levels](#levels)
 
 A lamp that clicks, a sheet that lands, a rope that creaks: that is what makes drawn things real. Real recordings, few of them, in the right moment. No whooshes from a presentation, no pops, no clicks and chimes from an app.
 
@@ -28,6 +28,15 @@ air: "air-rain"                  // or { id: "air-rain", db: 4 }, or false for n
 ```
 
 The pack `common` has `air-room`, `air-kitchen` (a fridge), `air-machine`, `air-street`, `air-night` (crickets), `air-rain`, `air-waves`, `air-birds`, `air-fire`. A change of air tells people that we are somewhere else before they see it. Taking it away for a second is the strongest silence there is.
+
+## A live audience
+
+When a crowd is on screen, people expect to hear it. Without it, a show feels like a rehearsal. The pack `bignight` has real recordings: roars, a woo, claps, laughs, a chuckle, gasps, an "ooh", an "aww", a snare roll and a party popper.
+
+- **Choose the feeling, not "laughter".** An idea too big gets an "ooh", a monster a gasp, a poor little waiting button an "aww", a win a roar. A laugh after every joke sounds like an old sitcom: three or four in two minutes is plenty.
+- **After the punch line, never on it.** Put it 0.1 to 0.4 seconds after the last word (`"line2.end+0.12"`), and let it fade before the next line begins. If the next line comes soon, cut a shorter take.
+- **Leave some jokes dry.** The driest one gets silence, or one small sound.
+- **Before the big win:** a quiet snare roll that ends on the word, then the crowd.
 
 ## Get and cut
 

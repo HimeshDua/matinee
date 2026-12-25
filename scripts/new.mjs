@@ -12,6 +12,7 @@ if (fs.existsSync(path.join(dir, "film.json"))) stop(`${dir} already holds a fil
 const w = o.world || "blank"; if (!have.includes(w)) stop(`No world "${w}". Worlds to start from: ${have.join(", ")}`);
 for (const d of ["images", "voice/takes", "music", "sounds", "out"]) fs.mkdirSync(path.join(dir, d), { recursive: true });
 fs.copyFileSync(path.join(SKILL, "worlds", w, "world.js"), path.join(dir, "world.js"));
+const pics = path.join(SKILL, "worlds", w, "images"); if (fs.existsSync(pics)) fs.cpSync(pics, path.join(dir, "images"), { recursive: true });
 fs.writeFileSync(path.join(dir, "scenes.js"), `/* The scenes, in order. references/engine.md has every option. */
 scene({
   id: "open", name: "Opening",
