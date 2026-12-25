@@ -73,8 +73,8 @@ else if (cmd === "cut") {
       edges = [[holes[0] && holes[0][0] < 0.05 ? holes[0][1] : 0]];
       for (let i = 0; i + 1 < L.length; i++) { /* the pause between two lines: the longest one between the last word heard here and the first word heard there */
         const A = say.filter((q) => q.i <= i && q.h).at(-1), B = say.find((q) => q.i > i && q.h), rest = (from, to) => say.slice(from, to).reduce((n, q) => n + q.w.length + 1, 0) * 0.068, a = A ? (A.h.end || A.h.start + 0.2) + rest(say.indexOf(A) + 1, say.findIndex((q) => q.i > i)) : 0, b = B ? B.h.start - rest(say.findIndex((q) => q.i > i), say.indexOf(B)) : D, lo = Math.min(a, b) - 0.12, hi = Math.max(a, b) + 0.12;
-        /* transcripts often start a word early, inside the pause before it. So the longest pause wins, and distance costs only a little. */
-        const g = holes.filter((h) => h[1] > (A?.h.start ?? 0) + 0.05 && h[0] < (B ? Math.max(B.h.start + 0.12, (B.h.end || 0) - 0.05) : D)).map((h) => ({ h, s: h[1] - h[0] - 0.25 * Math.max(0, h[0] - hi, lo - h[1]) })).sort((p, q) => q.s - p.s)[0]?.h || [Math.max(a, b - 0.06), Math.max(a, b - 0.06) + 0.02];
+        /* transcripts often start a word early, inside the pause before it. So the longest pause wins, and distance costs only a little. A pause that already ended the line before is taken: a one-word line would vanish in it. */
+        const g = holes.filter((h) => h[0] >= edges[i][0] && h[1] > (A?.h.start ?? 0) + 0.05 && h[0] < (B ? Math.max(B.h.start + 0.12, (B.h.end || 0) - 0.05) : D)).map((h) => ({ h, s: h[1] - h[0] - 0.25 * Math.max(0, h[0] - hi, lo - h[1]) })).sort((p, q) => q.s - p.s)[0]?.h || [Math.max(a, b - 0.06), Math.max(a, b - 0.06) + 0.02];
         edges[i][1] = g[0]; edges.push([g[1]]);
       }
       edges.at(-1)[1] = holes.at(-1) && holes.at(-1)[1] > D - 0.06 ? holes.at(-1)[0] : D;
