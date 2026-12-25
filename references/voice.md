@@ -61,6 +61,8 @@ Record the text of each file and save it as `voice/takes/01.mp3` (or wav). If yo
 
 Then check each take by its transcript: are names and numbers right?
 
+**Several speakers.** Write `@mina` before a line and name the voices in film.json (`voice.cast`). Each speaker gets takes of their own, recorded in one go, so everybody keeps one mood. Voices that talk to each other must differ in height and pace. For a real person never pick the voice from the name: ask the user who sounds how.
+
 ## 5. Which tool
 
 Use what this session has, in this order. Say the price and get a yes before the first paid call, samples included.

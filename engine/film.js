@@ -302,6 +302,7 @@
   /* ---------- script lines ---------- */
   /* "[curious] Every order waited {clock}nine minutes." -> words, the cue "clock" on the word nine, and the mood for the voice */
   function parse(raw) {
+    const by = (raw.match(/^\s*@([\w-]+)\s/) || [])[1] || ""; if (by) raw = raw.replace(/^\s*@[\w-]+\s+/, ""); /* "@mina [dry] Hello": who says it */
     const mood = (raw.match(/^\s*\[([^\]]+)\]/) || [])[1] || "";
     const words = [], marks = {};
     for (const bit of raw.replace(/\[[^\]]*\]/g, " ").replace(/\{([\w-]+)\}/g, " {$1} ").trim().split(/\s+/)) {
@@ -310,7 +311,7 @@
       else if (words.length && /^[.,!?;:…]+$/.test(bit)) words[words.length - 1] += bit;
       else words.push(bit);
     }
-    return { raw, mood, words, marks, text: words.join(" ") };
+    return { raw, by, mood, words, marks, text: words.join(" ") };
   }
   Film.parse = parse;
   /* a film that will never have a voice ("voice": { "tool": "none" }) is timed for reading: slower, with a moment to look at the picture */
@@ -521,7 +522,7 @@
   };
 
   /* ---------- what the tools ask for ---------- */
-  Film.timeline = () => Film.acts.map((a) => ({ id: a.def.id, name: a.def.name || a.def.id, chapter: a.def.chapter || null, start: +a.t0.toFixed(3), length: +a.dur.toFixed(3), into: a.T, transition: a.T ? a.def.enter || Film.world.transition : "cut", moves: a.names, marks: a.marks, facts: a.def.facts || [], air: a.def.air ?? Film.info.air ?? Film.world.air ?? null, look: a.def.look || null, clips: a.clips.map((c) => ({ use: c.use, at: +(a.t0 + c.start).toFixed(3), len: +c.len.toFixed(3), full: !!c.full, over: c.over, music: !!c.music, sound: !!c.m.sound && !c.mute, words: c.words ?? c.m.words ?? "", pieces: a.def.captions === false || !(c.full || !c.over) || !clipLine(c) ? [] : clipLine(c).bits.map((b) => ({ at: +(a.t0 + c.start + b.at).toFixed(3), text: b.text })) })), lines: a.lines.map((l) => ({ text: l.text, raw: l.raw, mood: l.mood, at: +(a.t0 + l.at).toFixed(3), len: +l.len.toFixed(3), from: l.from, recorded: l.recorded, pieces: pieces(l).map((p) => ({ at: +(a.t0 + l.at + p.at).toFixed(3), text: p.words.map((k) => l.words[k]).join(" ") })) })) }));
+  Film.timeline = () => Film.acts.map((a) => ({ id: a.def.id, name: a.def.name || a.def.id, chapter: a.def.chapter || null, start: +a.t0.toFixed(3), length: +a.dur.toFixed(3), into: a.T, transition: a.T ? a.def.enter || Film.world.transition : "cut", moves: a.names, marks: a.marks, facts: a.def.facts || [], air: a.def.air ?? Film.info.air ?? Film.world.air ?? null, look: a.def.look || null, clips: a.clips.map((c) => ({ use: c.use, at: +(a.t0 + c.start).toFixed(3), len: +c.len.toFixed(3), full: !!c.full, over: c.over, music: !!c.music, sound: !!c.m.sound && !c.mute, words: c.words ?? c.m.words ?? "", pieces: a.def.captions === false || !(c.full || !c.over) || !clipLine(c) ? [] : clipLine(c).bits.map((b) => ({ at: +(a.t0 + c.start + b.at).toFixed(3), text: b.text })) })), lines: a.lines.map((l) => ({ text: l.text, by: l.by, raw: l.raw, mood: l.mood, at: +(a.t0 + l.at).toFixed(3), len: +l.len.toFixed(3), from: l.from, recorded: l.recorded, pieces: pieces(l).map((p) => ({ at: +(a.t0 + l.at + p.at).toFixed(3), text: p.words.map((k) => l.words[k]).join(" ") })) })) }));
   Film.cueSheet = (ids) => Film.acts.filter((a) => !ids || ids.includes(a.def.id)).flatMap((a) => [...a.cues, ...(a.trans ? a.trans.cues : [])]).sort((p, q) => p.at - q.at);
   Film.ready = async function () {
     const fonts = Film.world.fonts || [];

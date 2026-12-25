@@ -15,20 +15,36 @@ if (cmd === "script") {
   const T = (await lines()).filter((s) => s.lines.length), max = +cfg.take || 950, was = readJson(path.join(V, "takes.json"), []), tags = cfg.tags !== false;
   const spoken = (s) => { let t = s; for (const [a, b] of Object.entries(cfg.say || {}).sort((x, y) => y[0].length - x[0].length)) t = t.replace(new RegExp(`(?<![\\p{L}\\p{N}])${a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "gu"), b); return t; };
   const say = (s) => { let mood = ""; return s.lines.map((l) => { const m = l.mood && l.mood !== mood && tags ? `[${l.mood}] ` : ""; if (l.mood) mood = l.mood; return m + spoken(l.text); }).join("\n"); };
+  /* several speakers ("@mina ..."): each one gets takes of their own, with their lines from all scenes */
+  const who = [...new Set(T.flatMap((s) => s.lines.map((l) => l.by || "")))], rows = [], cast = cfg.cast || {}, plan = []; let open = 0; fs.mkdirSync(TK, { recursive: true });
+  for (const by of who) {
+  const part = T.map((s) => ({ id: s.id, lines: s.lines.filter((l) => (l.by || "") === by) })).filter((s) => s.lines.length), scene = (id) => part.find((s) => s.id === id);
   /* keep the old groups when they still fit, so one changed line means one new recording */
-  let groups = was.map((w) => w.scenes.filter((id) => T.some((s) => s.id === id))).filter((g) => g.length), order = groups.flat().join();
-  const size = (g) => g.reduce((n, id) => n + say(T.find((s) => s.id === id)).length + 12, 0);
-  if (order !== T.map((s) => s.id).join() || groups.some((g) => size(g) > max * 1.05 && g.length > 1)) { groups = []; for (const s of T) { const g = groups.at(-1); if (g && size([...g, s.id]) <= max) g.push(s.id); else groups.push([s.id]); } }
-  fs.mkdirSync(TK, { recursive: true }); const rows = []; let open = 0;
-  groups.forEach((g, i) => { const n = String(i + 1).padStart(2, "0"), text = g.map((id) => say(T.find((s) => s.id === id))).join(tags ? "\n[pause]\n" : "\n\n"), h = hash(text), done = audio(n) && was[i]?.hash === h; fs.writeFileSync(path.join(TK, n + ".txt"), text + "\n"); if (!done) open++; rows.push({ take: n, hash: h, scenes: g }); console.log(`${n}  ${text.length} letters  ${done ? "recorded" : "RECORD"}  ${g.join(", ")}`); if (!done && audio(n) && was[i]) { const f = audio(n); fs.renameSync(f, f.replace(/(\.\w+)$/, `.old-${was[i].hash}$1`)); const j = path.join(TK, n + ".json"); if (fs.existsSync(j)) fs.renameSync(j, path.join(TK, `${n}.old-${was[i].hash}.words`)); } });
+  let groups = was.filter((w) => (w.by || "") === by).map((w) => w.scenes.filter(scene)).filter((g) => g.length); const order = groups.flat().join();
+  const size = (g) => g.reduce((n, id) => n + say(scene(id)).length + 12, 0);
+  if (order !== part.map((s) => s.id).join() || groups.some((g) => size(g) > max * 1.05 && g.length > 1)) { groups = []; for (const s of part) { const g = groups.at(-1); if (g && size([...g, s.id]) <= max) g.push(s.id); else groups.push([s.id]); } }
+  for (const g of groups) { const text = g.map((id) => say(scene(id))).join(tags ? "\n[pause]\n" : "\n\n"); plan.push({ by, g, text, h: hash(by + (cast[by] || "") + text) }); }
+  }
+  /* a recording belongs to its words, not to its number: when takes move up or down, the files move with them */
+  const files = (n) => fs.readdirSync(TK).filter((f) => f.startsWith(n + ".") && !f.includes(".old-") && !f.endsWith(".txt")), shelf = new Map();
+  for (const w of was) for (const f of files(w.take)) { fs.renameSync(path.join(TK, f), path.join(TK, `moving-${w.hash}${f.slice(w.take.length)}`)); shelf.set(w.hash, [...(shelf.get(w.hash) || []), f.slice(w.take.length)]); }
+  /* words that were recorded before and came back: take the old recording again */
+  for (const { h } of plan) if (!shelf.has(h)) for (const f of fs.readdirSync(TK).filter((f) => f.includes(`.old-${h}.`))) { const x = f.endsWith(".words") ? ".json" : path.extname(f); fs.renameSync(path.join(TK, f), path.join(TK, `moving-${h}${x}`)); shelf.set(h, [...(shelf.get(h) || []), x]); }
+  plan.forEach(({ by, g, text, h }, i) => {
+    const n = String(i + 1).padStart(2, "0"); for (const x of shelf.get(h) || []) fs.renameSync(path.join(TK, `moving-${h}${x}`), path.join(TK, n + x)); shelf.delete(h);
+    const done = audio(n); fs.writeFileSync(path.join(TK, n + ".txt"), text + "\n"); if (!done) open++; rows.push({ take: n, hash: h, ...(by ? { by } : {}), scenes: g });
+    console.log(`${n}  ${text.length} letters  ${done ? "recorded" : "RECORD"}  ${by ? `${by}${cast[by] ? ` (voice: ${cast[by]})` : " (no voice yet: voice.cast in film.json)"}: ` : ""}${g.join(", ")}`);
+  });
+  for (const [h, xs] of shelf) { const w = was.find((q) => q.hash === h); for (const x of xs) fs.renameSync(path.join(TK, `moving-${h}${x}`), path.join(TK, `${w.take}.old-${h}${x === ".json" ? ".words" : x}`)); }
   writeJson(path.join(V, "takes.json"), rows);
   const all = T.flatMap((s) => s.lines), w = all.reduce((n, l) => n + l.text.split(" ").length, 0);
   console.log(`${w} words in ${all.length} lines. ${open} takes to record, ${rows.reduce((n, r) => n + fs.readFileSync(path.join(TK, r.take + ".txt"), "utf8").length, 0)} letters in all.`);
 }
 
 else if (cmd === "record") {
-  const key = process.env.ELEVENLABS_API_KEY || stop("ELEVENLABS_API_KEY is not set. Use a voice tool you have, and save each take as voice/takes/NN.mp3."), voice = o.voice || cfg.id || stop("Add --voice <id>");
+  const key = process.env.ELEVENLABS_API_KEY || stop("ELEVENLABS_API_KEY is not set. Use a voice tool you have, and save each take as voice/takes/NN.mp3."), one = o.voice || cfg.id;
   for (const r of readJson(path.join(V, "takes.json"), [])) {
+    const voice = (r.by && cfg.cast?.[r.by]) || one || stop(r.by ? `Who speaks "${r.by}"? Add the voice id to voice.cast in film.json` : "Add --voice <id>");
     if (audio(r.take) && !o.fresh) continue;
     const text = fs.readFileSync(path.join(TK, r.take + ".txt"), "utf8").trim();
     const q = await fetch(`${process.env.ELEVENLABS_BASE || "https://api.elevenlabs.io"}/v1/text-to-speech/${voice}/with-timestamps?output_format=mp3_44100_192`, { method: "POST", headers: { "xi-api-key": key, "content-type": "application/json" }, body: JSON.stringify({ text, model_id: o.model || cfg.model || "eleven_v4", voice_settings: { stability: +(o.stability || 0.5), similarity_boost: 0.75 } }) });
@@ -49,7 +65,7 @@ else if (cmd === "cut") {
     const x = load(even), D = x.length / FS, H = 0.005, E = Array.from({ length: Math.floor(D / H) }, (_, i) => db(rms(x, i * H * FS, (i + 2) * H * FS)));
     const floor = [...E].sort((a, b) => a - b)[Math.floor(E.length * 0.05)], QUIET = Math.min(-34, Math.max(-50, floor + 9)), silent = (t) => (E[Math.round(t / H)] ?? -99) < QUIET;
     const holes = []; for (let i = 0, a = -1; i <= E.length; i++) { const q = i < E.length && E[i] < QUIET; if (q && a < 0) a = i; if (!q && a >= 0) { if ((i - a) * H >= 0.04) holes.push([a * H, i * H]); a = -1; } }
-    const L = tk.scenes.flatMap((id) => { const s = T.find((q) => q.id === id); return s ? s.lines.map((l, k) => ({ id, k, text: l.text, words: l.text.split(" "), last: k === s.lines.length - 1 })) : []; });
+    const L = tk.scenes.flatMap((id) => { const s = T.find((q) => q.id === id); if (!s) return []; const mine = s.lines.map((l, k) => ({ id, k, by: l.by || "", text: l.text, words: l.text.split(" ") })).filter((l) => l.by === (tk.by || "")); return mine.map((l, k) => ({ ...l, last: k === mine.length - 1 })); });
     const heard = transcript(path.join(TK, tk.take + ".json")); let edges;
     if (heard) {
       const say = L.flatMap((l, i) => l.words.map((w, j) => ({ w, i, j }))), hit = align(say.map((q) => q.w), heard.map((h) => h.text)); say.forEach((q, n) => { q.h = hit[n] < 0 ? null : heard[hit[n]]; });

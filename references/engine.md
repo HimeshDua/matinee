@@ -59,6 +59,7 @@ A scene without `say` needs `min`. Use it for a beat where only pictures and sou
 ## Lines and cues
 
 - `[curious]` at the start of a line is how to say it. It goes to the voice tool, never on screen.
+- `@mina [dry] Hello.` is said by somebody else. Without a name it is the narrator. In film.json `"voice": { "cast": { "mina": "<voice>" } }` says who is who, and `voice.mjs script` gives every speaker takes of their own. The caption function of a world gets the line with `line.by`.
 - `{clock}` marks the word that follows. The cue is the moment that word is spoken. Before the voice exists it is a good guess, after `voice.mjs cut` it is exact. Pictures then follow the voice on their own, also when a line is recorded again.
 - A moment can be: a cue `"clock"`, a cue with an offset `"clock+0.3"`, a line `"line2"`, its end `"line2.end"`, `"in"` (the transition is over), `"start"`, `"end"`, or plain seconds from the start of the scene. Offsets add up: `"clock-0.9+0.3"`.
 - `s.time("clock")` gives a moment as a number, also inside `draw`: for placing people so that they arrive on a word. `s.dur` is the length of the scene.
