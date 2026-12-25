@@ -84,6 +84,20 @@ Do not start with a palette from memory. The usual ones (four friendly brand col
 
 If the brand has a color, give it to one important thing. The world does not have to wear it.
 
+## Which look for which film
+
+The owner of this skill saw the same 20 seconds in three looks, with the same voice and music, and chose by the job of the film. Start from this table. It is the first of the three samples you show, and your recommendation.
+
+| The film is for | Start with | What makes it work |
+|---|---|---|
+| A person, a team, making people laugh | **The big night**: a 3D cartoon figure on a real stage, a crowd with phones, a screen wall that plays along, confetti | The wall and the crowd react to every word, so each joke lands twice. The stage can turn into any place |
+| A launch: something is out now | **Loud**: giant words that fill the frame, flat strong colors, one cut-out figure who stands on, hides behind and is squeezed by the letters | One word or idea per beat, hard cuts on the voice, no calm moment before the joke. Best under a minute |
+| The first look at a product | **Premium**: near black, macro shots of the real thing, one hard light that sweeps, thin type, a slow heavy camera with fast cuts | Hide the thing, show parts, then all lights on. Detail is the star, words are few |
+
+Two rules that go with it:
+- The look is a starting point, never a template. Every film gets its own palette, place, props, voice and music, or two launches look like one.
+- One trick worked in all three: build up with more and more (every colour, crowd, music), then stop everything dead for the dry line, music included.
+
 ## Modern looks
 
 For people and work of today. Each needs the same care about material, light and depth as a handmade one.
