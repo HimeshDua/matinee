@@ -494,7 +494,7 @@
     const u = t - act.t0, clip = act.clips.find((c) => u >= c.start && u < c.start + c.len && (c.full || !c.over));
     const said = clip && act.def.captions !== false && clipLine(clip); if (said) { const bit = said.bits.findLast((b) => u - clip.start >= b.at) || said.bits[0], k = `clip${act.def.id}${clip.k}/${bit.at}`; if (k !== capKey) { const text = bit.text.split(/\s+/).map((q) => `<span class="said">${q}</span>`).join(" "); Film.cap.style.visibility = ""; Film.cap.innerHTML = Film.world.caption ? Film.world.caption(text, act, said) : `<p>${text}</p>`; capKey = k; } return k; }
     let l = null; for (const q of act.lines) if (u >= q.at - 0.06) l = q;
-    if (l && u > l.at + l.len + 1.1) l = null; /* in a long silence the words go, only the picture stays */
+    if (l && u > l.at + l.len + (act.def.hold?.[act.lines.indexOf(l) + 1] ?? 1.1)) l = null; /* in a long silence the words go, only the picture stays */
     if (l && act.clips.some((c) => !c.over && c.start > l.at && u >= c.start)) l = null; /* the line before a clip is over, it does not come back after it */
     if (!l || clip || act.def.captions === false) { if (capKey !== "") { Film.cap.innerHTML = ""; Film.cap.style.visibility = "hidden"; capKey = ""; } return ""; }
     let p = null; for (const q of pieces(l)) if (u >= l.at + q.at - 0.06) p = q;
