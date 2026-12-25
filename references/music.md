@@ -91,6 +91,22 @@ Make two or three takes of the first chapter (the yes to the cost covers them), 
 
 Levels are built in: the voice at -17 LUFS, music 9 dB under it between lines and about 17 under it while someone talks (`"dip"` in the music part of film.json), a little louder at the start and the end.
 
+### The music is part of the joke
+
+In a funny film the best tool of the music is to stop. It runs along at full energy, the punch line comes, and it is gone. That works because the ear had got used to it. `holes` puts that exactly on a word, and it moves along when a line is recorded again:
+
+```json
+"music": { "chapters": [ ... ], "holes": [
+  { "from": "calls:even", "to": "visit:start", "how": "phone" },
+  { "from": "visit:meetings", "to": "mill:start", "how": "tape" },
+  { "from": "mill:nobody", "how": "cut" }
+] }
+```
+
+`cut` is a dead stop, `tape` slows down and dies, `phone` is thin like music on hold, `door` is dull like a party next door. Use a different one each time: the same trick three times in a row is no surprise. Keep something tiny in the hole, a clock, a creak, a step, or it feels broken. Let the music come back on the first word of the next scene, not in the middle of a sentence.
+
+For a big moment, turn it round: make a song that starts almost alone and bursts open, measure the second of the burst, and pin it to the word: `{ "from": "small:monday", "file": "music/finale.mp3", "in": 8.31, "on": "small:ready" }`. A chapter can start in the middle of a scene (`"from": "small:ready"`), and `"out": 0.05` ends it with a cut.
+
 ## 6. Which tool
 
 - **A connector that makes music.** *Marzigo*: `media_music` with `length: "full_song"` for a chapter, `"clip_30s"` for a sketch, `instrumental` left as it is, and an `idempotency_key`. Ask `usage_estimate` for the price first. *ElevenLabs*, *Higgsfield* and others work too. In ElevenLabs, a composition plan with a length for each section fits this way of working.
