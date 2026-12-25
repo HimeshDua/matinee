@@ -22,6 +22,12 @@ You know what you meant. Somebody else sees what is there. If you can start anot
 
 > You are the hardest film critic among illustrators. These are frames of a short film, a little under a second apart, with its script. Things happen between them: say "I did not see it" when you are not sure. You have not seen it before. (1) Tell the story back in three sentences, only from the pictures, then compare it with the script. (2) Name the best frame and why. (3) List every frame that looks like a website, a slide, an app or clip art. (4) List every frame that is ugly, empty, crowded, unreadable, or drawn wrong: say where, what you see, and what would fix it. (5) Which picture will I remember tomorrow? If none, say so. Give the time of each frame. Do not be kind, do not invent.
 
+For a film about a real person or shown to a whole company, give a second agent this brief too. The first one judges the film, this one protects the people:
+
+> You watch this film as two people. First as the person it is about: would I laugh, share it, feel respected in front of my team? Then as a quiet colleague who has worked there for years: do I feel seen, is a joke at my cost, is anything untrue? Check every spoken line and every word in the picture against the fact table: a joke may exaggerate, but it must not state something false or show an unfinished feature as finished. Look at every dark shape and outline as a stranger would: what could it look like to someone in this room? Say which lines the person should confirm before the film is shown.
+
+It finds what a critic walks past. A pullover under a dark cloth, meant as a covered surprise, looked like a person in a cloak, right after a picture of colleagues with headscarves. Two tufts of hair pulled up by a robot looked like devil horns. Cover things with a bright cloth over a square shape, and keep points away from heads.
+
 Fix what is true. Hold each finding against the fact table first: a good idea for a picture can claim something that was never built. One round is usually enough, a second one after big changes. If you cannot start another agent, wait until the sheet is rendered, close the code, and answer the same questions yourself, in writing.
 
 ## Facts
