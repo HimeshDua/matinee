@@ -6,12 +6,15 @@ export async function build(dir, o = {}) {
   for (const f of ["world.js", "scenes.js"]) if (!fs.existsSync(path.join(dir, f))) stop(`${f} is missing in ${dir}`);
   const info = readJson(path.join(dir, "film.json")), voice = readJson(path.join(dir, "voice/voice.json"), {}), world = read("world.js");
   if (fs.existsSync(path.join(dir, "out/sound.mp3"))) info.sound = "out/sound.mp3";
+  /* raw clips cut for this film with memes.mjs cut: the page loads their pictures from clips/, one file has them inside */
+  const clips = readJson(path.join(dir, "clips/clips.json")); if (clips) info.clips = clips;
   const names = [...((world.match(/googleFonts\s*:\s*\[([^\]]*)\]/) || [])[1] || "").matchAll(/"([^"]+)"|'([^']+)'/g)].map((m) => m[1] || m[2]);
   const safe = (js) => js.replace(/<\/script/gi, "<\\/script"), put = (t, k, v) => t.replace(`/*${k}*/`, () => v);
   /* pictures named in the scenes travel inside the page, so a canvas may use them and one file is enough */
   const type = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", svg: "image/svg+xml", gif: "image/gif" }, files = {};
   const code = (world + "\n" + read("scenes.js")).replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[\s;{}(])\/\/.*$/gm, "$1"); /* not the names in comments */
   for (const [f] of code.matchAll(/images\/[\w./-]+?\.(()png|jpe?g|webp|svg|gif)/g)) { const p = path.join(dir, f), e = f.split(".").at(-1); if (!files[f] && fs.existsSync(p)) files[f] = `data:${type[e]};base64,${fs.readFileSync(p).toString("base64")}`; else if (!files[f]) console.warn(`${f} is missing`); }
+  if (o.oneFile && clips) for (const [k, c] of Object.entries(clips)) if (new RegExp(`\\b${k}\\b`).test(code)) for (let i = 1; i <= c.n; i++) { const f = `clips/${k}/${String(i).padStart(4, "0")}.webp`; files[f] = `data:image/webp;base64,${fs.readFileSync(path.join(dir, f)).toString("base64")}`; }
   let html = eng("page.html");
   for (const [k, v] of Object.entries({ TITLE: String(info.title || "Film").replace(/</g, "&lt;"), FONTS: await fonts(dir, names), INFO: safe(JSON.stringify(info)), VOICE: safe(JSON.stringify(voice)), FILES: JSON.stringify(files), ENGINE: safe(eng("film.js")), KIT: safe(eng("kit.js") + "\n" + eng("cast.js")), WORLD: safe(world), SCENES: safe(read("scenes.js")), PLAYER: safe(eng("player.js")) })) html = put(html, k, v);
   if (o.oneFile && info.sound) html = html.replace(/"sound":"out\/sound\.mp3"/, () => `"sound":"data:audio/mpeg;base64,${fs.readFileSync(path.join(dir, "out/sound.mp3")).toString("base64")}"`);

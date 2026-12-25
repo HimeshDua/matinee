@@ -4,7 +4,7 @@
 (() => {
   "use strict";
   const W = 1920, H = 1080;
-  const Film = (window.Film = { W, H, scenes: [], world: null, info: window.FILM_INFO || {}, voice: window.FILM_VOICE || {}, acts: [], total: 0, problems: [] });
+  const Film = (window.Film = { W, H, scenes: [], world: null, info: window.FILM_INFO || {}, voice: window.FILM_VOICE || {}, acts: [], total: 0, problems: [], footage: {} });
   window.scene = (def) => Film.scenes.push(def);
   window.world = (def) => (Film.world = def);
   const LETTERS = 14.4; /* letters a second: the guess for a line that has no recorded voice yet */
@@ -177,6 +177,20 @@
       this.cues.push({ id: Array.isArray(id) ? id[this.cues.length % id.length] : id, at: this.t0 + this.time(at), db: o.db || 0, pan: +(pan || 0).toFixed(2), rate: o.rate || 1 });
       return this;
     }
+    /* a raw clip, real footage on top of the drawn scene. The camera does not move it. */
+    footage(c) {
+      const { m } = c, skin = Film.world.clip || {}, full = !!c.full, w = full ? W : c.w || Math.round(m.w >= m.h ? 700 : 400), h = full ? H : Math.round((w * m.h) / m.w), el = document.createElement("div"), pad = m.cut || c.frame === false ? 0 : skin.border ?? 14, band = !full && c.top;
+      el.className = `clip${full ? " full" : ""}`; el.dataset.loose = ""; el.style.cssText = full ? "left:0;top:0" : `left:${c.x ?? W - w - pad * 2 - 90}px;top:${c.y ?? 80}px;padding:${pad}px;${pad ? `background:${skin.color || "#fff"};color:${skin.ink || "#151515"};border-radius:${skin.radius || 0}px;box-shadow:${skin.shadow || "0 14px 34px rgba(0,0,0,.32)"}` : ""}`;
+      const say = (q, side) => `<div class="clip-say ${side}" style="font:${skin.font || "800 1px/1.12 system-ui, sans-serif"};font-size:${c.size || (full ? 84 : Math.max(40, Math.round(w / 13)))}px;width:${w}px">${q}</div>`;
+      el.innerHTML = `${c.top ? say(c.top, band ? "band" : "top") : ""}<canvas width="${w}" height="${h}"></canvas>${c.bottom ? say(c.bottom, band || !full ? "band" : "bottom") : ""}`; this.root.append(el);
+      const x = el.querySelector("canvas").getContext("2d"), [tiny, q] = Kit.canvas(64, 36), alike = Math.abs(m.w / m.h - W / H) < 0.09, fit = full && !c.fill && !alike && !m.cut ? Math.min(W / m.w, H / m.h) : Math.max(w / m.w, h / m.h);
+      const paint = (t) => { const im = (Film.footage[c.use] || [])[Math.min(m.n - 1, Math.floor((c.from + Math.max(0, t)) * m.fps + 1e-3))]; if (!im) return; x.clearRect(0, 0, w, h);
+        if (full && fit * m.w < W - 2 || full && fit * m.h < H - 2) { const k = Math.max(64 / m.w, 36 / m.h); q.drawImage(im, 32 - (m.w * k) / 2, 18 - (m.h * k) / 2, m.w * k, m.h * k); x.imageSmoothingQuality = "high"; x.drawImage(tiny, -40, -23, W + 80, H + 46); x.fillStyle = "rgba(0,0,0,.45)"; x.fillRect(0, 0, W, H); }
+        x.drawImage(im, (w - m.w * fit) / 2, (h - m.h * fit) / 2, m.w * fit, m.h * fit); };
+      this.flag(el, c.start, true); this.flag(el, c.start + c.len, false); this.tick(paint, { at: c.start, to: c.start + c.len - 1e-3, step: m.fps });
+      if (!full) { this.actor(el).base.rot = c.rot ?? 0; if (c.pop !== false) { this.tween(el, { scale: [0.82, 1], opacity: [0, 1] }, { at: c.start, for: 0.2, ease: "out", step: 0 }); this.tween(el, { scale: 0.9, opacity: 0 }, { at: c.start + c.len - 0.14, for: 0.14, ease: "in", step: 0 }); } }
+      if (m.sound && !c.mute) this.cues.push({ id: m.sound, at: this.t0 + c.start, db: c.db ?? (c.over && this.lines.some((l) => c.start < l.at + l.len && c.start + c.len > l.at) ? -9 : 0), pan: 0, rate: 1, clip: c.len, from: c.from });
+    }
     /* A living hold: sway("#lamp", { rot: 1.5, y: 4, period: 5 }) */
     sway(q, o = {}) {
       const { period = 5, at = 0, to = Infinity, stagger = 0, ...amount } = o; delete amount.step;
@@ -322,6 +336,10 @@
       const T = tr.time || 0, rec = (Film.voice.scenes || {})[def.id] || [];
       const marks = { start: 0, in: T };
       let at = T + (def.lead ?? 0.25);
+      /* raw clips: { use, after: 2 } plays after line 2 and the talk waits for it, { use, at: "word" } plays while the talk goes on */
+      const clips = (def.clips || []).map((c, k) => { const m = (Film.info.clips || {})[c.use], who = `Scene "${def.id}", clip ${k + 1}`; if (!m) throw new Error(`${who}: there is no clip called "${c.use}" in this film. It has: ${Object.keys(Film.info.clips || {}).join(", ") || "none"}. Cut one with memes.mjs cut`); if ((c.after === undefined) === (c.at === undefined)) throw new Error(`${who}: give it "after" (a line number, 0 is before the first) or "at" (a moment), one of them`); if (c.after !== undefined && !(Number.isInteger(c.after) && c.after >= 0 && c.after <= (def.say || []).length)) throw new Error(`${who}: after: ${JSON.stringify(c.after)}, but it must be a whole number from 0 to ${(def.say || []).length}, the lines of this scene`); const from = c.from || 0; if (!(from >= 0 && from < m.sec - 0.05)) throw new Error(`${who}: from: ${JSON.stringify(c.from)}, but "${c.use}" is ${m.sec} seconds long`); if (c.for !== undefined && !(c.for > 0)) throw new Error(`${who}: for: ${JSON.stringify(c.for)}, but it must be seconds above 0`); return { ...c, k, m, from, len: Math.min(c.for ?? 1e9, m.sec - from), over: c.after === undefined }; });
+      const waitFor = (n) => { for (const c of clips) if (c.after === n) { c.start = at + (c.wait ?? (n ? 0.1 : 0)); marks[`clip${c.k + 1}`] = c.start; marks[`clip${c.k + 1}.end`] = c.start + c.len; at = c.start + c.len + (c.rest ?? 0.6); } };
+      waitFor(0);
       const lines = (def.say || []).map((raw, k) => {
         const l = parse(raw), r = rec[k] && rec[k].text === l.text ? rec[k] : null;
         if (rec[k] && !r) Film.problems.push(`Scene "${def.id}", line ${k + 1}: the words changed after the recording. Record this take again.`);
@@ -331,19 +349,21 @@
         l.times = r && r.words.length === n ? r.words : letters.map((q) => { const v = (c / sum) * len; c += q; return v; });
         Object.assign(l, { at, len, recorded: !!r, from: r ? r.from : null, loud: r ? r.loud : null });
         marks[`line${k + 1}`] = at; marks[`line${k + 1}.end`] = at + len;
-        for (const m in l.marks) { if (!/^[a-zA-Z]/.test(m) || /-\d/.test(m)) throw new Error(`Scene "${def.id}": a cue cannot be called "${m}". It starts with a letter and has no minus before a digit, because "step-2" means 2 seconds before "step". Write step2.`); if (marks[m] !== undefined || m === "end") throw new Error(/^(start|in|end|line\d+)$/.test(m) ? `Scene "${def.id}": a cue cannot be called "${m}". The engine uses start, in, end and line1, line2 and so on.` : `Scene "${def.id}": the cue "${m}" is there twice`); marks[m] = at + (l.marks[m] >= n ? len : l.times[l.marks[m]]); }
+        for (const m in l.marks) { if (!/^[a-zA-Z]/.test(m) || /-\d/.test(m)) throw new Error(`Scene "${def.id}": a cue cannot be called "${m}". It starts with a letter and has no minus before a digit, because "step-2" means 2 seconds before "step". Write step2.`); if (marks[m] !== undefined || m === "end" || /^clip\d+$/.test(m)) throw new Error(/^(start|in|end|(line|clip)\d+)$/.test(m) ? `Scene "${def.id}": a cue cannot be called "${m}". The engine uses start, in, end, line1, clip1 and so on.` : `Scene "${def.id}": the cue "${m}" is there twice`); marks[m] = at + (l.marks[m] >= n ? len : l.times[l.marks[m]]); }
         at += len + (r ? r.gap : mute() ? 0.45 : 0.32) + ((def.pause || {})[k + 1] || 0);
+        waitFor(k + 1);
         return l;
       });
-      const dur = Math.max(def.min || 0, Math.round((at + (def.tail ?? 0.7)) * 10) / 10);
+      for (const c of clips) if (c.over) { c.start = typeof c.at === "number" ? c.at : Film.moment(marks, c.at); if (c.start === null) throw new Error(`Scene "${def.id}", clip ${c.k + 1}: no moment called "${c.at}". It knows: ${Object.keys(marks).join(", ")}`); marks[`clip${c.k + 1}`] = c.start; marks[`clip${c.k + 1}.end`] = c.start + c.len; }
+      const dur = Math.max(def.min || 0, Math.round((at + (def.tail ?? 0.7)) * 10) / 10, ...clips.map((c) => Math.ceil((c.start + c.len) * 10) / 10));
       marks.end = dur;
       const shot = document.createElement("div");
       shot.className = "shot"; shot.dataset.scene = def.id;
       stage.insertBefore(shot, stage.querySelector("#over"));
       const act = new Act(shot, total, def);
-      for (const [wrong, right] of Object.entries({ lines: "say", script: "say", text: "say", voice: "say", words: "say", html: "draw", render: "draw", run: "play", animate: "play", transition: "enter", duration: "min", length: "min", sources: "facts" })) if (wrong in def && !(right in def)) Film.problems.push(`Scene "${def.id}": "${wrong}" is not a field of a scene. You probably mean "${right}".`);
+      for (const [wrong, right] of Object.entries({ lines: "say", script: "say", text: "say", voice: "say", words: "say", html: "draw", render: "draw", run: "play", animate: "play", transition: "enter", duration: "min", length: "min", sources: "facts", clip: "clips", memes: "clips" })) if (wrong in def && !(right in def)) Film.problems.push(`Scene "${def.id}": "${wrong}" is not a field of a scene. You probably mean "${right}".`);
       if (!(def.say || []).length && !def.min) Film.problems.push(`Scene "${def.id}" has no words, so it needs a length: min: 4.`);
-      Object.assign(act, { index: i, lines, dur, T, tr, marks, planes: [], drawn: !drawn || drawn.has(def.id) });
+      Object.assign(act, { index: i, lines, clips, dur, T, tr, marks, planes: [], drawn: !drawn || drawn.has(def.id) });
       Film.acts.push(act);
       total += dur;
       if (!act.drawn) { shot.innerHTML = '<div class="cam"></div>'; shot.style.display = "none"; continue; }
@@ -367,7 +387,7 @@
     Film.total = total + (Film.info.tail ?? 1.2);
     const over = stage.querySelector("#over");
     over.innerHTML = Kit.files((w.over ? w.over() : "") || "");
-    for (const [i, act] of Film.acts.entries()) if (act.drawn) { if (step) await step(i, 0, act.def.name || act.def.id); show(act, true); if (act.def.play) act.def.play(act); if (w.every) w.every(act); if (!i || Film.acts[i - 1].drawn) makeTransition(act, i); show(act, false); }
+    for (const [i, act] of Film.acts.entries()) if (act.drawn) { if (step) await step(i, 0, act.def.name || act.def.id); show(act, true); if (act.def.play) act.def.play(act); if (w.every) w.every(act); act.clips.forEach((c) => act.footage(c)); if (!i || Film.acts[i - 1].drawn) makeTransition(act, i); show(act, false); }
     Film.cap = stage.querySelector("#cap");
     const sizes = Film.info.captions === false || w.caption === false;
     Film.cap.hidden = sizes;
@@ -461,12 +481,21 @@
   }
   function blockInSvg(html) { let svg = 0, out = 0; for (const m of html.matchAll(/<(\/?)(svg|foreignObject|div|p|img|span|section|h[1-6]|ul|table)\b[^>]*?(\/?)>/gi)) { const t = m[2].toLowerCase(), d = m[1] ? -1 : m[3] ? 0 : 1; if (t === "svg") { svg += d; continue; } if (t === "foreignobject") { out += d; continue; } if (svg > 0 && out <= 0 && !m[1]) return [t, html.slice(m.index, m.index + 90).replace(/\s+/g, " ")]; } return null; }
   Film.pieces = pieces;
+  /* what is said in a clip, in short pieces like a spoken line: { at, text } from the start of the clip */
+  function clipLine(c) {
+    if (c.said !== undefined) return c.said; const text = String(c.words ?? c.m.words ?? "").trim(); if (!text) return (c.said = null);
+    const words = text.split(/\s+/), sum = words.reduce((a, w) => a + w.length + 1, 0); let n = 0; const l = { text, words, len: c.len, times: words.map((w) => { const v = (n / sum) * c.len; n += w.length + 1; return v; }) };
+    return (c.said = Object.assign(l, { bits: pieces(l).map((p) => ({ at: p.at, text: p.words.map((k) => words[k]).join(" ") })) }));
+  }
   let capKey = "";
   function caption(act, t) {
     if (!Film.cap || Film.cap.hidden) return "";
-    const u = t - act.t0;
+    const u = t - act.t0, clip = act.clips.find((c) => u >= c.start && u < c.start + c.len && (c.full || !c.over));
+    const said = clip && act.def.captions !== false && clipLine(clip); if (said) { const bit = said.bits.findLast((b) => u - clip.start >= b.at) || said.bits[0], k = `clip${act.def.id}${clip.k}/${bit.at}`; if (k !== capKey) { const text = bit.text.split(/\s+/).map((q) => `<span class="said">${q}</span>`).join(" "); Film.cap.style.visibility = ""; Film.cap.innerHTML = Film.world.caption ? Film.world.caption(text, act, said) : `<p>${text}</p>`; capKey = k; } return k; }
     let l = null; for (const q of act.lines) if (u >= q.at - 0.06) l = q;
-    if (!l || act.def.captions === false) { if (capKey !== "") { Film.cap.innerHTML = ""; Film.cap.style.visibility = "hidden"; capKey = ""; } return ""; }
+    if (l && u > l.at + l.len + 1.1) l = null; /* in a long silence the words go, only the picture stays */
+    if (l && act.clips.some((c) => !c.over && c.start > l.at && u >= c.start)) l = null; /* the line before a clip is over, it does not come back after it */
+    if (!l || clip || act.def.captions === false) { if (capKey !== "") { Film.cap.innerHTML = ""; Film.cap.style.visibility = "hidden"; capKey = ""; } return ""; }
     let p = null; for (const q of pieces(l)) if (u >= l.at + q.at - 0.06) p = q;
     p = p || pieces(l)[0];
     const n = p.words.filter((k) => u >= l.at + l.times[k] - 0.02).length;
@@ -492,7 +521,7 @@
   };
 
   /* ---------- what the tools ask for ---------- */
-  Film.timeline = () => Film.acts.map((a) => ({ id: a.def.id, name: a.def.name || a.def.id, chapter: a.def.chapter || null, start: +a.t0.toFixed(3), length: +a.dur.toFixed(3), into: a.T, transition: a.T ? a.def.enter || Film.world.transition : "cut", moves: a.names, marks: a.marks, facts: a.def.facts || [], air: a.def.air ?? Film.info.air ?? Film.world.air ?? null, look: a.def.look || null, lines: a.lines.map((l) => ({ text: l.text, raw: l.raw, mood: l.mood, at: +(a.t0 + l.at).toFixed(3), len: +l.len.toFixed(3), from: l.from, recorded: l.recorded, pieces: pieces(l).map((p) => ({ at: +(a.t0 + l.at + p.at).toFixed(3), text: p.words.map((k) => l.words[k]).join(" ") })) })) }));
+  Film.timeline = () => Film.acts.map((a) => ({ id: a.def.id, name: a.def.name || a.def.id, chapter: a.def.chapter || null, start: +a.t0.toFixed(3), length: +a.dur.toFixed(3), into: a.T, transition: a.T ? a.def.enter || Film.world.transition : "cut", moves: a.names, marks: a.marks, facts: a.def.facts || [], air: a.def.air ?? Film.info.air ?? Film.world.air ?? null, look: a.def.look || null, clips: a.clips.map((c) => ({ use: c.use, at: +(a.t0 + c.start).toFixed(3), len: +c.len.toFixed(3), full: !!c.full, over: c.over, music: !!c.music, sound: !!c.m.sound && !c.mute, words: c.words ?? c.m.words ?? "", pieces: a.def.captions === false || !(c.full || !c.over) || !clipLine(c) ? [] : clipLine(c).bits.map((b) => ({ at: +(a.t0 + c.start + b.at).toFixed(3), text: b.text })) })), lines: a.lines.map((l) => ({ text: l.text, raw: l.raw, mood: l.mood, at: +(a.t0 + l.at).toFixed(3), len: +l.len.toFixed(3), from: l.from, recorded: l.recorded, pieces: pieces(l).map((p) => ({ at: +(a.t0 + l.at + p.at).toFixed(3), text: p.words.map((k) => l.words[k]).join(" ") })) })) }));
   Film.cueSheet = (ids) => Film.acts.filter((a) => !ids || ids.includes(a.def.id)).flatMap((a) => [...a.cues, ...(a.trans ? a.trans.cues : [])]).sort((p, q) => p.at - q.at);
   Film.ready = async function () {
     const fonts = Film.world.fonts || [];
@@ -501,6 +530,8 @@
     await document.fonts.ready;
     await Promise.all([...document.querySelectorAll("img[data-cut]")].map(Kit.cut));
     await Promise.all([...document.images].map((im) => { im.loading = "eager"; return im.decode().catch(() => Film.problems.push(`The picture ${im.getAttribute("src")?.slice(0, 80)} did not load`)); }));
+    /* the pictures of the raw clips that the drawn scenes use */
+    for (const a of Film.acts) if (a.drawn) for (const c of a.clips) { const list = (Film.footage[c.use] ||= []), z = Math.min(c.m.n, Math.ceil((c.from + c.len) * c.m.fps) + 1); await Promise.all(Array.from({ length: z }, (_, i) => { if (i < Math.floor(c.from * c.m.fps) || list[i]) return; const im = (list[i] = new Image()), f = `clips/${c.use}/${String(i + 1).padStart(4, "0")}.webp`; im.src = (window.FILM_FILES || {})[f] || f; return im.decode().catch(() => Film.problems.push(`${f} did not load. Cut the clip again: memes.mjs cut`)); })); }
     if (Film.world.ready) await Film.world.ready();
     Film.settled = true; return Film.problems;
   };

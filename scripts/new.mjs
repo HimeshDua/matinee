@@ -1,11 +1,11 @@
 /* Starts a film folder.   node new.mjs <folder> [--world <name in worlds/>] [--mood <name>] [--title "..."]
    A try of a look:        node new.mjs <film>/tries/felt --world felt --mood midnight
-   Take a try as the film: node new.mjs <film> --take <film>/tries/felt     copies its world, scenes, pictures and fonts, keeps story.md */
+   Take a try as the film: node new.mjs <film> --take <film>/tries/felt     copies its world, scenes, pictures, clips and fonts, keeps story.md */
 import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import { SKILL, args, stop, readJson, writeJson } from "./lib/common.mjs";
 const o = args(), dir = path.resolve(o._[0] || stop("Name the folder: node new.mjs my-film")), have = fs.readdirSync(path.join(SKILL, "worlds")).filter((d) => fs.existsSync(path.join(SKILL, "worlds", d, "world.js")));
 if (o.take) {
   const from = path.resolve(o.take), film = path.join(dir, "film.json"), a = readJson(path.join(from, "film.json")), b = readJson(film), old = path.join(dir, "out", "before-" + path.basename(from));
-  for (const f of ["world.js", "scenes.js", "images", "fonts", "sounds"]) if (fs.existsSync(path.join(from, f))) { if (fs.existsSync(path.join(dir, f))) fs.cpSync(path.join(dir, f), path.join(old, f), { recursive: true }); fs.cpSync(path.join(from, f), path.join(dir, f), { recursive: true }); }
+  for (const f of ["world.js", "scenes.js", "images", "fonts", "sounds", "clips"]) if (fs.existsSync(path.join(from, f))) { if (fs.existsSync(path.join(dir, f))) fs.cpSync(path.join(dir, f), path.join(old, f), { recursive: true }); fs.cpSync(path.join(from, f), path.join(dir, f), { recursive: true }); }
   fs.writeFileSync(film, JSON.stringify({ ...b, world: a.world, ...(a.mood ? { mood: a.mood } : {}) }, null, 1)); console.log(`${dir} now has the look of ${path.basename(from)}. What was there before is in ${path.relative(dir, old)}.`); process.exit(0);
 }
 if (fs.existsSync(path.join(dir, "film.json"))) stop(`${dir} already holds a film. To give it the look of a try: --take <the try's folder>`);

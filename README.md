@@ -47,8 +47,9 @@ Nine look made by hand: paper, shadow, felt, print, chalk, comic, blueprint, pin
 | Folder | What it holds |
 |---|---|
 | `SKILL.md` | The recipe Claude follows |
-| `references/` | Guides for story, look, staging, sound, voice, music and review |
+| `references/` | Guides for story, humour, look, staging, sound, voice, music and review |
 | `worlds/` | The styles |
 | `engine/`, `scripts/` | The film engine and the tools that check, mix and render |
 | `assets/sounds/` | 198 real recordings, free to use (CC0). Sources are in [CREDITS.md](assets/sounds/CREDITS.md) |
+| `assets/memes/` | 1,333 memes sorted by situation, as links, and a list of 50 meme sounds with their popularity. `memes.mjs` finds them, shows them, and cuts a clip so that a film can play it, on a piece of the screen or on all of it. Clips and sounds belong to others: they are fetched to your computer, never stored here, and are for films inside your team only |
 | `evals/` | Test stories, all invented |

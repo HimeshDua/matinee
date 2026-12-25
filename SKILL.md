@@ -1,6 +1,6 @@
 ---
 name: matinee
-description: Makes a narrated story film (MP4) out of a week, sprint, release or project, with hand-made visuals, a cast voice, real sound effects and composed music. Use it whenever someone asks for a matinee, or wants a weekly demo video, sprint demo, team update video, release or changelog video, product update film, storyboard, recap, launch story or animated explainer, or says things like "show the team what we built", "make a video of this week", "turn these pull requests into a video", even when they do not say the word demo. The film plays like a storyboard about people, trouble and an outcome. It never looks like a website, a slide deck or a screen recording.
+description: Makes a narrated story film (MP4) out of a week, sprint, release or project, with hand-made visuals, a cast voice, real sound effects and composed music. Use it whenever someone asks for a matinee, or wants a weekly demo video, sprint demo, team update video, release or changelog video, product update film, storyboard, recap, launch story, animated explainer, or a funny film for the team with real meme clips, or says things like "show the team what we built", "make a video of this week", "turn these pull requests into a video", even when they do not say the word demo. The film plays like a storyboard about people, trouble and an outcome. It never looks like a website, a slide deck or a screen recording.
 compatibility: Needs Node 22 or later, ffmpeg, and Chrome, Chromium or Edge. Made for Linux, macOS and Windows, tested on Linux so far. A voice tool and a music tool make it complete (any connector, an API key, or free local ones).
 ---
 
@@ -17,7 +17,8 @@ The common failure is a website that moves: a heading in the middle, three round
 3. **It has its own personality, and it fits who it is about.** Another world, palette, voice and music than the last film here. Chosen because the person and the time of the story ask for it: a young person who works with software today gets a film that looks and sounds like today.
 4. **Every fact is true and has a source.** Names, numbers, status. Nothing unreleased is shown as live. No invented people, causes or quotes.
 5. **The user chose the look and the voice** by seeing and hearing them, not from a description.
-6. **You looked at it.** Frames opened, problems fixed. You cannot hear, so you say so and ask the user to listen.
+6. **There is room.** After a joke or a surprise nobody speaks and nothing new starts, so that people can laugh. The person who leads is seen leading.
+7. **You looked at it.** Frames opened, problems fixed. You cannot hear, so you say so and ask the user to listen.
 
 ## Start
 
@@ -30,6 +31,7 @@ Keep the quotes: a home folder can have a space in its name. It lists what is mi
 | Step | Read |
 |---|---|
 | Finding and writing the story | [references/story.md](references/story.md) |
+| Making people laugh, memes, real names and faces | [references/humour.md](references/humour.md) |
 | Choosing or inventing the look | [references/worlds.md](references/worlds.md), then the `world.md` of the one you use |
 | Staging, movement, showing a product | [references/staging.md](references/staging.md) |
 | Sounds | [references/sound.md](references/sound.md) |
@@ -64,6 +66,8 @@ If nobody can answer ("you pick", "no time for questions"), decide yourself and 
 First fill the card "Who is this about" in story.md: age, year, how they dress and talk, what the people watching look at every day. The look, the voice and the pace are chosen from this card.
 
 Follow story.md: the line that says what is interesting, the beats joined by "but" and "therefore", then the script with word cues. Pick one main story and give it room. Small things share one lively scene.
+
+**Should it be funny?** Read humour.md first. Then show the user the jokes as plain dialogue and ask which one is not funny, before you draw or record anything. A film that looks great and is not funny costs a day. A joke on paper costs a minute.
 
 ### 4. Offer three looks and a few voices
 
@@ -111,6 +115,6 @@ Change the line, scene or file, and run the same tools: only changed takes are r
 ## Money and permission
 
 - **Paying.** Voice and music usually cost a little. Say the expected total and wait for a yes before the first paid call, samples included. Use the account the user names, and never repeat a paid call because you are unsure it worked: check first.
-- **Getting things.** Ask before you install or download: ffmpeg, a browser, the sound list (27 MB) and recordings, a local voice model. Fonts from Google are small and come with the first build: say so if the user works offline or under rules.
+- **Getting things.** Ask before you install or download: ffmpeg, a browser, the sound list (27 MB) and recordings, the meme sounds (3 MB) and clips (about 2 MB each), a local voice model. Respect a site's terms: if they forbid automatic access, give the user the link instead. Fonts from Google are small and come with the first build: say so if the user works offline or under rules.
 - **Sending.** Only the script and the music prompt go to these tools, never private notes. Never upload, post or send the film, the page or the captions anywhere without a yes. Giving the files to the user is fine. The one-file page shows the facts and their sources in its side panel: say that before it goes to others.
 - **Voices of real people.** Not without their written yes.

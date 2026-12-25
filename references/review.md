@@ -28,6 +28,8 @@ For a film about a real person or shown to a whole company, give a second agent 
 
 It finds what a critic walks past. A pullover under a dark cloth, meant as a covered surprise, looked like a person in a cloak, right after a picture of colleagues with headscarves. Two tufts of hair pulled up by a robot looked like devil horns. Cover things with a bright cloth over a square shape, and keep points away from heads.
 
+For a funny film, ask both of them one more thing: "Mark each joke: laugh, smile or nothing. Where did you have no time to react? Who leads in this film, and how do you see it?" A joke with two times "nothing" goes out.
+
 Fix what is true. Hold each finding against the fact table first: a good idea for a picture can claim something that was never built. One round is usually enough, a second one after big changes. If you cannot start another agent, wait until the sheet is rendered, close the code, and answer the same questions yourself, in writing.
 
 ## Facts

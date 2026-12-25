@@ -1,6 +1,6 @@
 # Sound: the material you can hear
 
-Contents: [What to sound](#what-gets-a-sound) · [A material voice](#a-material-voice) · [The air](#the-air-of-a-place) · [A live audience](#a-live-audience) · [Get and cut](#get-and-cut) · [Sync](#sync) · [Levels](#levels)
+Contents: [What to sound](#what-gets-a-sound) · [A material voice](#a-material-voice) · [The air](#the-air-of-a-place) · [A live audience](#a-live-audience) · [Meme sounds](#meme-sounds) · [Get and cut](#get-and-cut) · [Sync](#sync) · [Levels](#levels)
 
 A lamp that clicks, a sheet that lands, a rope that creaks: that is what makes drawn things real. Real recordings, few of them, in the right moment. No whooshes from a presentation, no pops, no clicks and chimes from an app.
 
@@ -37,6 +37,10 @@ When a crowd is on screen, people expect to hear it. Without it, a show feels li
 - **After the punch line, never on it.** Put it 0.1 to 0.4 seconds after the last word (`"line2.end+0.12"`), and let it fade before the next line begins. If the next line comes soon, cut a shorter take.
 - **Leave some jokes dry.** The driest one gets silence, or one small sound.
 - **Before the big win:** a quiet snare roll that ends on the word, then the crowd.
+
+## Meme sounds
+
+Fifty famous ones (airhorn, crickets, a sad piano, a record scratch) come with `memes.mjs get` as the pack `memes`. `memes.mjs sounds <situation>` gives the ones for a moment, best known first (humour.md). They belong to others, so only for films that stay inside the team.
 
 ## Get and cut
 

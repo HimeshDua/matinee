@@ -18,6 +18,7 @@ for (const d of dirs.reverse()) for (const [k, v] of Object.entries(readJson(pat
 const sfx = new Float32Array(N * 2), r = rngOf(17); let n = 0;
 if (!o["no-sounds"]) for (const c of cues) {
   const s = books[c.id]; if (!s || !fs.existsSync(s.file)) { missing.add(c.id); continue; } const x = (cache[c.id] ||= load(s.file)), k = (used.get(c.id) || 0); used.set(c.id, k + 1); n++;
+  if (c.clip) { const from = Math.round((c.from || 0) * FS), n = Math.min(Math.round(c.clip * FS), x.length - from), a = Math.round(c.at * FS), g = gain(c.db); for (let i = 0; i < n && a + i < N; i++) { const v = x[from + i] * g * Math.min(1, i / 200, (n - i) / 2600); sfx[(a + i) * 2] += v; sfx[(a + i) * 2 + 1] += v; } continue; } /* the sound of a raw clip stays with its picture: no other pitch, no other level */
   const rate = c.rate * (k ? 2 ** (((r() - 0.5) * 1.3) / 12) : 1), t0 = c.at - s.at / rate, under = lines.some((l) => l.recorded && c.at > l.at - 0.05 && c.at < l.at + l.len + 0.05) ? -5 : 0, g = gain(c.db + under + (k ? (r() - 0.5) * 2 : 0)), L = g * Math.min(1, 1 - c.pan), R = g * Math.min(1, 1 + c.pan), a = Math.round(t0 * FS);
   for (let i = Math.max(0, -a), len = Math.floor(x.length / rate) - 1; i < len && a + i < N; i++) { const p = i * rate, q = Math.floor(p), v = x[q] + (x[q + 1] - x[q]) * (p - q); sfx[(a + i) * 2] += v * L; sfx[(a + i) * 2 + 1] += v * R; }
 }
@@ -29,11 +30,12 @@ if (!o["no-sounds"] && !o["no-air"]) for (let i = 0; i < T.length; ) {
   if (s && fs.existsSync(s.file)) { beds++; used.set(a.id, 1); const x = load(s.file).slice(1200), F = Math.min(FS, x.length >> 2), step = x.length - F, g = gain((quiet ? -34 : -43) + 30 + (a.db || 0)) , A = Math.round(from * FS), Z = Math.min(N, Math.round(to * FS)), soft = Math.min(FS * 0.9, (Z - A) / 3); for (let k = 0; A + k < Z; k++) { const p = k % step, v = k >= step && p < F ? x[p] * Math.sqrt(p / F) + x[step + p] * Math.sqrt(1 - p / F) : x[p]; air[A + k] += v * g * Math.min(1, k / soft, (Z - A - k) / soft); } }
   i = j;
 }
-/* music */
+/* music. It stops while a raw clip plays, because the clip has its own sound and the sudden silence is half of the joke. music: true in the clip keeps it. */
+const raw_ = T.flatMap((s) => s.clips.filter((c) => c.sound && !c.music && !(c.over && lines.some((l) => c.at < l.at + l.len && c.at + c.len > l.at)))), stopped = (t) => { let m = 0; for (const c of raw_) m = Math.max(m, Math.min(1, Math.max(0, (t - c.at + 0.08) / 0.08), Math.max(0, (c.at + c.len + 0.5 - t) / 0.5))); return m; };
 let music = o["no-music"] ? null : await fit(dir, T, total);
 if (music) {
   const f = path.join(work, "music.wav"); saveWav(f, music, 2); const g = gain(-26 - loudness(f).lufs), first = talk[0]?.[0] ?? 0, last = talk.at(-1)?.[1] ?? total; let e = 1;
-  for (let i = 0; i < N; i++) { if (i % 64 === 0) { const t = i / FS; e = g * gain(-(info.music.dip ?? 8) * env(t, 0.4, 0.7) + 3 * Math.max(Math.min(1, Math.max(0, (first - t) / 0.8)), Math.min(1, Math.max(0, (t - last) / 0.8)))); } music[i * 2] *= e; music[i * 2 + 1] *= e; }
+  for (let i = 0; i < N; i++) { if (i % 64 === 0) { const t = i / FS; e = g * gain(-(info.music.dip ?? 8) * env(t, 0.4, 0.7) + 3 * Math.max(Math.min(1, Math.max(0, (first - t) / 0.8)), Math.min(1, Math.max(0, (t - last) / 0.8)))) * (1 - stopped(t)); } music[i * 2] *= e; music[i * 2 + 1] *= e; }
 }
 /* all together */
 const mix = new Float32Array(N * 2); for (let i = 0; i < N; i++) for (let k = 0; k < 2; k++) mix[i * 2 + k] = (voice[i] + air[i] + sfx[i * 2 + k] + (music ? music[i * 2 + k] : 0)) * 0.6;
@@ -41,7 +43,7 @@ const raw = path.join(work, "mix.wav"), wav = path.join(out, "sound.wav"); saveW
 const want = +(o.lufs || info.lufs || -15), l0 = loudness(raw, true), up = Math.min(want - l0.lufs, silent === lines.length && !music ? -1.5 - l0.peak + 8 : 99); /* a film with only a few sounds is quiet on average: the loudest ones may be pressed by 8 dB, not more */
 const master = (g) => ff("-i", raw, "-af", `volume=${g.toFixed(2)}dB,aresample=96000,alimiter=limit=0.8:attack=4:release=80:level=disabled,volume=${post.toFixed(2)}dB`, "-ar", 48000, wav); let post = 0; master(up); let l1 = loudness(wav, true); if (l1.peak > -1) { post = -1.2 - l1.peak; master(up); l1 = loudness(wav, true); } ff("-i", wav, "-b:a", "160k", path.join(out, "sound.mp3"));
 const stamp = (t) => `${String(Math.floor(t / 3600)).padStart(2, "0")}:${String(Math.floor(t / 60) % 60).padStart(2, "0")}:${String(Math.floor(t % 60)).padStart(2, "0")},${String(Math.floor((t % 1) * 1000)).padStart(3, "0")}`; let i = 0;
-fs.writeFileSync(path.join(out, "captions.srt"), lines.flatMap((l) => l.pieces.map((p, k) => `${++i}\n${stamp(p.at)} --> ${stamp(k + 1 < l.pieces.length ? l.pieces[k + 1].at : l.at + l.len + 0.15)}\n${p.text}\n`)).join("\n"));
+fs.writeFileSync(path.join(out, "captions.srt"), [...lines, ...T.flatMap((s) => s.clips)].sort((a, b) => a.at - b.at).flatMap((l) => l.pieces.map((p, k) => `${++i}\n${stamp(p.at)} --> ${stamp(k + 1 < l.pieces.length ? l.pieces[k + 1].at : l.at + l.len + 0.15)}\n${p.text}\n`)).join("\n"));
 const names = [...used.keys()]; if (names.length) fs.writeFileSync(path.join(out, "credits.md"), `# Sounds in this film\n\n${names.map((k) => `- ${k}: "${books[k].title}" by ${books[k].by}, ${books[k].license}, ${books[k].from}`).join("\n")}\n\nRecordings marked CC0 come from Freesound through the FSD50K collection (CC BY 4.0).\n`);
 console.log(`${mmss(total)}, ${l1.lufs} LUFS, peak ${l1.peak} dB. ${lines.length - silent} of ${lines.length} lines have a voice. ${n} sounds, ${(n / (total / 60)).toFixed(0)} a minute.${music ? ` Music is ${(loudOf(voice, 1) - loudOf(music, 2, talk)).toFixed(0)} dB under the voice while it talks (14 to 20 is right).` : " No music."}`);
 if (missing.size) console.log(`No sound file for: ${[...missing].join(", ")}. Make them with sound.mjs, or choose from sound.mjs list.`);

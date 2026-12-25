@@ -28,7 +28,7 @@ Put the subject on a third, looking into the empty side. Let things cross the ed
 
 Every shot has something in front, the action, and something behind. Use `layer(depth, ...)` with 3 to 5 planes. Far things are lighter and simpler in daylight, darker at night.
 
-Move the camera for a reason: to follow, to discover, to come closer to a feeling. A slow push of 4 to 8% over a whole shot is felt, not seen. A story push is 25 to 60% in about a second. Some shots stay locked. Never move faster than one frame width in about 2.5 seconds, except in a whip that is meant to blur.
+Move the camera for a reason: to follow, to discover, to come closer to a feeling. A slow push of 4 to 8% over a whole shot is felt, not seen. A story push is 25 to 60% in about a second. Some shots stay locked, and every joke is one of them. A shake of the camera is for the one or two biggest hits of a film: on every hit it makes people tired. Never move faster than one frame width in about 2.5 seconds, except in a whip that is meant to blur.
 
 ## Movement
 

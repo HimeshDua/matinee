@@ -63,6 +63,7 @@ The look, the voice, the speed and the jokes must all fit this one card.
 - **Name people for the good. Name things for the bad.** The villain is a gap, a wrong assumption, a trap. It gets a body. "The door trusted every key" is fair. "Tom broke the door" is not.
 - A drawn colleague says something about the real one: skin, hair, age, body. Ask for a hint or a photo, or show them by a hand in a glove, a tool, a coat, an animal.
 - Never give a real person an invented line, feeling or mistake. Check how names are spelled and spoken.
+- The person who leads decides something and carries something in the film. If helpers or tools do everything around them, they look small.
 - The narrator watches, helps us see, may be curious or wrong. They do not take credit.
 
 ## 5. Good and bad, honestly
@@ -132,11 +133,13 @@ Read the script alone: does it make sense without pictures? Think the pictures w
 | 3 minutes | 330 to 400 | 9 to 12 | main story, one lively collection, one second story or open question |
 | 5 to 6 minutes | 650 to 830 | 15 to 20 | three chapters, each with its own place, light and music |
 
+A funny film needs far fewer words: 100 to 170 in 90 seconds, because the silence after a joke is part of the joke (humour.md).
+
 The narrator's pace counts: a slow old voice says 85 to 100 words in a minute of film, a quick one 140. Count before the script is approved, not after the recording.
 
 Hold the length the user asked for, within a tenth. First cut whole beats, then lines, then words. If it cannot be done without losing somebody's work, show the short film and offer the longer one.
 
-Something new to see happens every 3 to 5 seconds, a scene lasts 12 to 25. After the key moment, hold one picture for a few seconds. A quiet beat goes right before the biggest reveal.
+A meme clip counts as silence for the voice: take its seconds out of the word count. Something new to see happens every 3 to 5 seconds, a scene lasts 12 to 25. Never faster than that for more than a few seconds: people need time to see, understand and react. After the key moment, hold one picture for a few seconds. A quiet beat goes right before the biggest reveal.
 
 ## 10. Gate
 

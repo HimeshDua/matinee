@@ -21,7 +21,7 @@ my-film/
 
 Start with `node <skill>/scripts/new.mjs my-film --world paper --title "..."`. `--world blank` gives an empty world to fill.
 
-Fields of `film.json`: `title`, `world`, `mood`, `voice`, `music`, `air` (for every scene without its own), `captions: false` (none in the picture, `out/captions.srt` is still written), `tail` (seconds after the last word, 1.2), `fps` (60), `lufs` (loudness, -15), `pace: "lively"` (a loud, quick film: `check.mjs` then asks for energy instead of calm).
+Fields of `film.json`: `title`, `world`, `mood`, `voice`, `music`, `air` (for every scene without its own), `captions: false` (none in the picture, `out/captions.srt` is still written), `tail` (seconds after the last word, 1.2), `fps` (60), `lufs` (loudness, -15), `pace` (`"comedy"`: few words and a silence after each joke, see humour.md. `"lively"`: a loud film. Left out: a calm one. `check.mjs` measures each differently).
 
 ## The one rule
 
@@ -51,6 +51,8 @@ scene({
 ```
 
 Other fields: `lead` (seconds before the first word, 0.25), `tail` (seconds after the last word, 0.7), `min` (shortest length), `pause: { 1: 0.8 }` (extra silence after line 1), `ground: false` or a function (instead of the world's ground), `captions: false`, `air: "air-rain"` (the background sound of the place, see sound.md), `look: "clock+1"` (the moment `look.mjs` shows). Any other field is yours: a world may read `s.def.light`, a transition `x.to.light`.
+
+`clips: [{ use: "wall", after: 2, full: true }]` plays a raw video clip in the scene: after line 2 (the voice waits), or `at: "word"` (the voice goes on). First cut it for the film with `memes.mjs cut`. All fields: `x`, `y`, `w`, `rot` (an overlay, by default top right), `full`, `fill`, `from`, `for`, `top`, `bottom` (words on it), `words` (the caption while it plays), `rest` (silence after it, 0.6), `wait`, `mute`, `db`, `music: true` (the music goes on), `frame: false`, `pop: false`. Each clip makes the moments `clip1` and `clip1.end`, so the scene can react to it. A world gives the frame its own look with `clip: { border, color, ink, radius, shadow, font }`. More in humour.md.
 
 A scene without `say` needs `min`. Use it for a beat where only pictures and sounds tell the story.
 

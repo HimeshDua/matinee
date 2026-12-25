@@ -2,3 +2,6 @@ node_modules/
 .DS_Store
 out/
 *.mp4
+
+# meme sounds belong to others: each computer gets its own with memes.mjs get
+assets/sounds/memes/
