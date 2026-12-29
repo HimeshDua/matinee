@@ -9,7 +9,7 @@ The film has people, trouble, wrong turns and an outcome. It never looks like a 
 ## Install
 
 ```bash
-git clone git@github.com:HimeshDua/matinee.git ~/.claude/skills/matinee
+git clone https://github.com/HimeshDua/matinee.git ~/.claude/skills/matinee
 ```
 
 Then see what your computer still needs:
